@@ -25,12 +25,21 @@ Apply the user's current routing defaults when no stronger owner is established,
 1. Load the selected provider's owning skill or inspect its live tool schema. Link source material in the selected provider's documented field and format, applying user preferences rather than copying source content. For private sources, include only the brief context needed by the authorized audience.
 2. Before creating, inspect existing projects, lists, sections, labels/tags, and nearby related tasks when available, and place the task in the destination that fits. Never default to a generic Inbox when one fits.
 3. Search for an existing task and update it when one matches.
-4. Preserve recurrence, due dates, deadlines, priority, owners, structure, labels, and paused work. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
+4. Preserve recurrence, due dates, deadlines, priority, owners, structure, labels, and paused work; the one exception is retiming a task at closeout, below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
 5. Make the smallest authorized mutation and read it back. Report the chosen system and placement.
 
 The current request or an explicit standing grant can cover task creation and routine maintenance. Continue within that scope; draft commitments outside it.
 
 Use realistic next actions and show blocking dependencies. Keep permanent guidance as reference, not tasks. New tasks are due today unless the user gives another date or says later; keep real dates and deadlines, and leave unfinished work's dates as they are.
+
+## Closing with the real time
+
+When you complete a one-off, all-day task in the task manager for the user, and evidence shows when the user or the agent started and finished the work, give the task that time before closing it so calendar views show when the work happened:
+
+1. Set the task's date and time to the approximate start, and its duration so it ends at the actual finish, to the nearest minute. Leave every other field as it is, the deadline included.
+2. Read the task back and confirm the time and duration, then complete it.
+
+Close it normally, without retiming, when the timing is unknown or would be a guess, or the span is 24 hours or more. Never retime a recurring task, a task that already has a time, a duplicate, a task created by mistake, or canceled work, and never reopen a completed task to retime it.
 
 ## Writing the task
 
