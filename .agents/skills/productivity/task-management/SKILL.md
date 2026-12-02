@@ -34,7 +34,7 @@ Use realistic next actions and show blocking dependencies. Keep permanent guidan
 
 ## Closing with the real time
 
-When you complete a one-off, all-day task in the task manager for the user, and evidence shows when the user or the agent started and finished the work in one continuous sitting, give the task that time before closing it so calendar views show when the work happened. This exception applies only while the task manager is bound to Todoist; if the binding changes, don't carry it over until the user approves it for the new provider.
+When you complete a one-off, all-day task in the task manager for the user, and evidence shows when the user or the agent started and finished the work in one continuous sitting, give the task that time before closing it so calendar views show when the work happened. This exception applies while the task manager is bound to Todoist; if the binding changes, apply it to the new provider only after the user approves that.
 
 1. Set the task's date and time to the approximate start, and its duration so it ends at the actual finish, to the nearest minute. This moves the due date to the day the work started, on purpose; it is the one exception to preserving due dates. Leave every other field as it is, the deadline included.
 2. Read the task back and confirm the time and duration, then complete it.
