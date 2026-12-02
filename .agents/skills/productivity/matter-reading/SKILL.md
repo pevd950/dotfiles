@@ -1,6 +1,6 @@
 ---
 name: matter-reading
-description: "Pablo's conventions for his Matter reading library: the tag set, the Kindle tag, article links that open the Matter app on iPhone, and Todoist reading tasks. Use with the Matter connector when tagging or cleaning up Matter items, linking a Matter article, or creating reading tasks from the queue."
+description: "Pablo's conventions for his Matter reading library: the tag set, the Kindle tag, article links that open the Matter app on iPhone, and reading tasks in the task manager. Use with the Matter connector when tagging or cleaning up Matter items, linking a Matter article, or creating reading tasks from the queue."
 ---
 
 # Matter reading
@@ -24,7 +24,7 @@ The helper does the conversion, resolved relative to this file:
 python3 "$SKILL_DIR/scripts/matter_link.py" itm_8J1dX
 ```
 
-## Todoist reading tasks
+## Reading tasks
 
 One task per article:
 
