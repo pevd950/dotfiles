@@ -1,6 +1,6 @@
 ---
 name: matter-reading
-description: "Pablo's conventions for his Matter reading library: the tag set, the Kindle tag, article links that open the Matter app on iPhone, and reading tasks in the task manager. Use with the Matter connector when tagging or cleaning up Matter items, linking a Matter article, or creating reading tasks from the queue."
+description: "Pablo's conventions for his Matter reading library: the tag set, the Kindle tag, article links that open the Matter app on iPhone, and reading tasks in the home lists. Use with the Matter connector when tagging or cleaning up Matter items, linking a Matter article, or creating reading tasks from the queue."
 ---
 
 # Matter reading
@@ -26,8 +26,8 @@ python3 "$SKILL_DIR/scripts/matter_link.py" itm_8J1dX
 
 ## Reading tasks
 
-One task per article:
+One task per article, in the home lists (see the Tools section of the global guidance), not the task manager:
 
 - Title: `Read: <article title>`.
-- Description, one item per line: `[Open in Matter](https://www.getmatter.com/d/entry/<numeric-content-id>)`, `[Source](<original url>)`, `matter:item:<id>` (the key for spotting duplicates), and `Matter content id: <numeric-content-id>`.
-- Label `read` only. Leave an existing task's due date and priority as they are unless asked to change them.
+- Notes, one item per line as plain URLs: the Matter link `https://www.getmatter.com/d/entry/<numeric-content-id>`, the original source URL, `matter:item:<id>` (the key for spotting duplicates), and `Matter content id: <numeric-content-id>`.
+- Search for the `matter:item:<id>` key before creating one. Leave an existing task's due date and priority as they are unless asked to change them.
