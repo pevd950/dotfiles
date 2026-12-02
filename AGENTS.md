@@ -25,7 +25,7 @@ Keep secrets in the password manager. Treat tracked configuration as potentially
 Verify current state in its owning system. Keep one source of truth per responsibility and link related records. Distinguish proposals, actions and verified outcomes, including review, merge, deployment and physical acceptance.
 
 - Craft: durable plans, agent work progress, reference and daily one-offs. ChatGPT Pages: current-day views linked to canonical records. Apple Notes: casual/shared reference.
-- Reminders: personal and household coordination. Todoist: my engineering next actions. Explicit destinations and established project ownership take precedence.
+- Route a task of mine by where I am when I do it, not by its topic. Todoist: what I do at a keyboard, such as unblocking an agent (an approval, a password-manager entry, a privileged command, pasting a setting, reviewing a PR) and my own app and career project work. Reminders: what I do on my feet at home (moving a plug, mounting hardware, replacing batteries) and anything shared with my household. A physical task that blocks agent work lives in Reminders, and the agent's Craft record links to it instead of copying it. Explicit destinations and established project ownership take precedence.
 - GitHub Issues: technical plans, acceptance criteria and implementation history. Personal tasks may track my time or action on an Issue and link to it.
 
 My task systems hold only my own actions: what an agent physically cannot do (approvals, passwords and passkeys, Keychain, app-only operations, physical hosts) and decisions only I can make. Never create a personal task for agent work, or a second backlog for a GitHub-owned item.
