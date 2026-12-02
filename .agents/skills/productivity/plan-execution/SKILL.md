@@ -41,7 +41,7 @@ Work tied to a GitHub Issue stays thin here. The Issue keeps the technical plan,
 
 ## Personal tasks
 
-Create one only for an action the user must take or a decision only the user can make. Required: project matching the work (from routing), due today, a title that says the action, a description with what to do and why in a line or two, then links to the chat that raised it and to the plan or Issue, which hold the evidence; a label if routing names one for human-required work. Before creating, search for an existing task with the same action; if it exists, comment instead. When the action is done or no longer needed, add a comment with the outcome and complete it. If a duplicate task appears, report it; deleting is the user's call unless they granted it.
+Create one only for an action the user must take or a decision only the user can make. Required: the task system and project or list matching the work (from routing and the global task routing rule), due today unless the user gave another date, a title that says the action, a description with what to do and why in a line or two, then links to the chat that raised it and to the plan or Issue, which hold the evidence; a label if routing names one for human-required work. Before creating, search for an existing task with the same action; if it exists, update it when the scope or timing changed and comment only to add evidence. When the action is done or no longer needed, add a comment with the outcome and complete it. If a duplicate task appears, report it; deleting is the user's call unless they granted it.
 
 ## Approvals and blocking
 

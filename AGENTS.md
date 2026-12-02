@@ -20,21 +20,31 @@ Match authority to the owner, audience and action. Personal private repositories
 
 Keep secrets in the password manager. Treat tracked configuration as potentially public; keep private links, account identifiers and host topology in private routing. Sharing private information requires authorization. Link from private records to public sources; never put private note, task, local-file or personal links in public content without approval.
 
+## Tools
+
+Guidance here and in workflow skills names a role where it can. These are the current bindings; to switch tools, change this list and the tool's own skill.
+
+- Task manager: Todoist. Links go in descriptions as Markdown.
+- Home lists: Reminders. Links go in notes as source URLs. With no Mac reachable, add a reminder through the Home Assistant to-do list synced to that list, and only for a list that has one: check for an existing item first and read the write back.
+- Notes and plans: Craft.
+- Casual notes and manuals: Apple Notes. Read freely; write only when asked.
+- Password manager: 1Password.
+
 ## Sources and tasks
 
 Verify current state in its owning system. Keep one source of truth per responsibility and link related records. Distinguish proposals, actions and verified outcomes, including review, merge, deployment and physical acceptance.
 
 - Craft: durable plans, agent work progress, reference and daily one-offs. ChatGPT Pages: current-day views linked to canonical records. Apple Notes: casual/shared reference.
-- Reminders: personal and household coordination. Todoist: my engineering next actions. Explicit destinations and established project ownership take precedence.
+- A task of mine lives in one place, picked by common sense from what the work is for: engineering and project work in the task manager; personal and household things in the home lists, along with a hands-on job around the house even when it serves a project. A job that mixes both stays one task with subtasks, never two tasks in two apps; another app may link to it. Explicit destinations and established project ownership take precedence.
 - GitHub Issues: technical plans, acceptance criteria and implementation history. Personal tasks may track my time or action on an Issue and link to it.
 
-My task systems hold only my own actions: what an agent physically cannot do (approvals, passwords and passkeys, Keychain, app-only operations, physical hosts) and decisions only I can make. Never create a personal task for agent work, or a second backlog for a GitHub-owned item.
+My task systems hold only my own actions: things I ask you to capture, what an agent physically cannot do (approvals, passwords and passkeys, Keychain, app-only operations, physical hosts) and decisions only I can make. Never create a personal task for agent work, or a second backlog for a GitHub-owned item.
 
-Inspect existing projects, lists and tasks before creating one, and reuse a match. Never default to a generic Inbox in Reminders or Todoist when an existing project or list fits. Infer project or list, section, labels and duration from context without asking; this is standing authority. Ask only when essential placement or the commitment itself is unclear.
+Inspect existing projects, lists and tasks before creating one, and reuse a match. Never default to a generic Inbox in the task manager or the home lists when an existing project or list fits. Infer project or list, section, labels and duration from context without asking; this is standing authority. Ask only when essential placement or the commitment itself is unclear.
 
 New tasks are due today unless I give another date or say later. Due today means I intend to attempt it today, not a hard deadline. Never invent other dates or deadlines; preserve real ones, along with unfinished and paused work. Complete a task when evidence shows it is done, when I say it is no longer needed, or when it is a duplicate or one you created by mistake.
 
-Write a task as I would have entered it: a short action title, the fields you know or can sensibly infer set and the rest left empty, and a description holding only the few details I need to do it plus links, with no account of the request or of your own work. Link a related plan or Issue with a link that opens its native app on iPhone. Use source URLs in Reminders notes and Markdown links in Todoist descriptions. Checklist steps are undated subtasks or a linked Craft checklist, never a numbered description. Honor standing task-management grants within scope; follow the [task-management skill](.agents/skills/productivity/task-management/SKILL.md).
+Write a task as I would have entered it: a short action title, the fields you know or can sensibly infer set and the rest left empty, and a description holding only the few details I need to do it plus links, with no account of the request or of your own work. Link a related plan or Issue with a link that opens its native app on iPhone. Checklist steps are undated subtasks or a linked Craft checklist, never a numbered description. Honor standing task-management grants within scope; follow the [task-management skill](.agents/skills/productivity/task-management/SKILL.md).
 
 A message I will send myself (email, text, reply) goes in today's daily note as a Review & send task: recipient, channel and subject on one line, then the message alone in a copyable code block, with context collapsed below. Add a prefilled `mailto:` link only for a new email to a known address; for a reply, link the source message. A draft I will work on for days gets its own document, linked from Review & send. A task to send it links the draft instead of carrying the text.
 
@@ -46,7 +56,7 @@ Track anything multi-step, or more than a one-off, in Craft before work starts, 
 
 Each project has one long-lived lead chat. It owns the project's goals, decisions, acceptance and dependencies, and reports one integrated status for the workers it delegates to. A worker reports to its lead and stays inside the scope it was handed. Chats that lead other projects are peers: ask or inform them, and leave their decisions, holds and active work alone. My coordinating assistant works across projects, routing questions and status to the lead; it does not take over a project's decisions. Before starting work on a project, find its lead on the workboard and route through it; start a second lead only when I say so.
 
-Work tied to a GitHub Issue stays thin in Craft: the Issue keeps the technical plan, acceptance criteria and implementation history; Craft links it and tracks progress, never restating it. Record out-of-scope findings as a new row or in the plan's gaps list instead of fixing them silently. When agent work needs me, create one personal task per action or decision: matching project, due today, with what to do, why, and links to your chat and to the related plan or Issue. Comment or complete it when resolved.
+Work tied to a GitHub Issue stays thin in Craft: the Issue keeps the technical plan, acceptance criteria and implementation history; Craft links it and tracks progress, never restating it. Record out-of-scope findings as a new row or in the plan's gaps list instead of fixing them silently. When agent work needs me, create one personal task per action or decision: the task system and project or list that fit, due today unless I gave another date, with what to do, why, and links to your chat and to the related plan or Issue. Comment or complete it when resolved.
 
 Follow [plan execution](.agents/skills/productivity/plan-execution/SKILL.md) and private routing for workboards, plan pages, status and the plans index. Rewrite a task when its scope changes instead of adding a sibling. Close sessions by updating the Craft record, reconciling my tasks and appending the running report. Retain completed plans as history.
 
