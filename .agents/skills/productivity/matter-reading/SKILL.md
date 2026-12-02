@@ -26,8 +26,11 @@ python3 "$SKILL_DIR/scripts/matter_link.py" itm_8J1dX
 
 ## Reading tasks
 
-One task per article, in the home lists (see the Tools section of the global guidance), not the task manager:
+One task per article, in the reading list that private routing names within the home lists, not the task manager:
 
 - Title: `Read: <article title>`.
-- Notes, one item per line as plain URLs: the Matter link `https://www.getmatter.com/d/entry/<numeric-content-id>`, the original source URL, `matter:item:<id>` (the key for spotting duplicates), and `Matter content id: <numeric-content-id>`.
-- Search for the `matter:item:<id>` key before creating one. Leave an existing task's due date and priority as they are unless asked to change them.
+- URL field: the original source URL, where the list has one.
+- Notes, one item per line as plain URLs: the Matter link `https://www.getmatter.com/d/entry/<numeric-content-id>`, `matter:item:<id>` (the key for spotting duplicates), and `Matter content id: <numeric-content-id>`. Add the source URL here when there is no URL field.
+- Tag `read` where the list supports native tags.
+- Search for the `matter:item:<id>` key before creating one, in the reading list and among older reading tasks in the task manager. Do not migrate the older ones.
+- Leave an existing task's due date and priority as they are unless asked to change them.

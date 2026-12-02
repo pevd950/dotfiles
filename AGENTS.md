@@ -25,8 +25,9 @@ Keep secrets in the password manager. Treat tracked configuration as potentially
 Guidance here and in workflow skills names a role where it can. These are the current bindings; to switch tools, change this list and the tool's own skill.
 
 - Task manager: Todoist. Links go in descriptions as Markdown.
-- Home lists: Reminders. Links go in notes as source URLs. With no Mac reachable, add a reminder through a synced Home Assistant to-do list.
+- Home lists: Reminders. Links go in notes as source URLs. With no Mac reachable, add a reminder through the Home Assistant to-do list synced to that list, and only for a list that has one: check for an existing item first and read the write back.
 - Notes and plans: Craft.
+- Casual notes and manuals: Apple Notes. Read freely; write only when asked.
 - Password manager: 1Password.
 
 ## Sources and tasks
@@ -34,10 +35,10 @@ Guidance here and in workflow skills names a role where it can. These are the cu
 Verify current state in its owning system. Keep one source of truth per responsibility and link related records. Distinguish proposals, actions and verified outcomes, including review, merge, deployment and physical acceptance.
 
 - Craft: durable plans, agent work progress, reference and daily one-offs. ChatGPT Pages: current-day views linked to canonical records. Apple Notes: casual/shared reference.
-- A task of mine lives in one place, picked by common sense from where most of the work happens: keyboard work in the task manager, things I do on my feet at home or share with my household in the home lists. A job that mixes both stays one task with subtasks, never two tasks in two apps. Explicit destinations and established project ownership take precedence.
+- A task of mine lives in one place, picked by common sense from what the work is for and where it happens: engineering and project work at a keyboard in the task manager; personal and household things, and anything I do on my feet at home, in the home lists. A job that mixes both stays one task with subtasks, never two tasks in two apps; another app may link to it. Explicit destinations and established project ownership take precedence.
 - GitHub Issues: technical plans, acceptance criteria and implementation history. Personal tasks may track my time or action on an Issue and link to it.
 
-My task systems hold only my own actions: what an agent physically cannot do (approvals, passwords and passkeys, Keychain, app-only operations, physical hosts) and decisions only I can make. Never create a personal task for agent work, or a second backlog for a GitHub-owned item.
+My task systems hold only my own actions: things I ask you to capture, what an agent physically cannot do (approvals, passwords and passkeys, Keychain, app-only operations, physical hosts) and decisions only I can make. Never create a personal task for agent work, or a second backlog for a GitHub-owned item.
 
 Inspect existing projects, lists and tasks before creating one, and reuse a match. Never default to a generic Inbox in the task manager or the home lists when an existing project or list fits. Infer project or list, section, labels and duration from context without asking; this is standing authority. Ask only when essential placement or the commitment itself is unclear.
 
