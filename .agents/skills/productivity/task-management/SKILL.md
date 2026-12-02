@@ -34,12 +34,14 @@ Use realistic next actions and show blocking dependencies. Keep permanent guidan
 
 ## Closing with the real time
 
-When you complete a one-off, all-day task in the task manager for the user, and evidence shows when the user or the agent started and finished the work in one continuous sitting, give the task that time before closing it so calendar views show when the work happened:
+When you complete a one-off, all-day task in the task manager for the user, the task manager supports timed calendar blocks, and evidence shows when the user or the agent started and finished the work in one continuous sitting, give the task that time before closing it so calendar views show when the work happened:
 
 1. Set the task's date and time to the approximate start, and its duration so it ends at the actual finish, to the nearest minute. This moves the due date to the day the work started, on purpose; it is the one exception to preserving due dates. Leave every other field as it is, the deadline included.
 2. Read the task back and confirm the time and duration, then complete it.
 
-Close it normally, without retiming, when the timing is unknown or would be a guess, the work spanned a break or was dropped and picked up again, or the span is 24 hours or more. A task with no date is not all-day, so close it normally too. Never retime a recurring task, a task that already has a time, a duplicate, a task created by mistake, or canceled work, and never reopen a completed task to retime it.
+Close it normally, without retiming, when the timing is unknown or would be a guess, the work spanned a break or was dropped and picked up again, the duration rounds to zero or can't be stored, or the span is 24 hours or more. A task with no date is not all-day, so close it normally too. Never retime a recurring task, a task that already has a time, a duplicate, a task created by mistake, or canceled work.
+
+If the timing write is uncertain or saved only one field, re-read the task, then either finish the timing or restore the original schedule, and close it normally. A failed timing update never blocks a real completion, never creates a second task or calendar event, and never justifies reopening a completed task.
 
 ## Writing the task
 
