@@ -54,6 +54,26 @@ Write the task as the user would have entered it, with fields carrying what is k
 - **Tasks an agent raises for the user:** add a link to the chat that raised it and to the related plan or Issue, so the task shows what it belongs to. Use the host's own link to the session when it gives one. Otherwise the agent bus prints a verified one: `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (the helper ships inside the Codex Buddy Host app; `--agent peers` lists handles). With no verified link, name the chat by its title.
 - **Steps:** checklist steps are subtasks or a linked checklist, not a numbered description.
 
+## Owner-decision cards and human action location
+
+1. First verify what the owner must personally do and which available route actually supports it. Keep the agent's execution and follow-up in the owning plan or Issue. If agent work can proceed after a phone approval, the owner's task is to approve, not to run the work.
+2. Find or update the canonical task for that ask. In a plan, daily view, or status message, show a compact card that links to it, not a second actionable checkbox or backlog entry. Give the exact ask (action and target, or the decision and material options), the owner, why it blocks progress, where the owner acts, and verified links to the task, the originating chat, and the related plan or Issue when available. Include a by-time or deadline only if real; a routine "due today" task is not a deadline. Show separate agent follow-up only if useful.
+
+   **Card layout:** `<exact ask> | Owner: <role> | Where: <verified requirement> | By: <real deadline, if any> | Blocks: <dependency> | <task and source links>`.
+
+3. Classify the owner's step using the least restrictive verified option. Apply only existing labels that local routing configures for the requirement; otherwise use a short description. Don't expose private labels or host names in public records.
+
+   | Owner requirement | Schematic example | Task labeling |
+   | --- | --- | --- |
+   | Phone is sufficient | Confirm the specific change from a mobile-accessible review screen | No computer or host label |
+   | Any suitable computer | Use a desktop-only control that isn't tied to one machine | Use the local human-computer label; no host label |
+   | Specific host | A local prompt must be acted on at the machine that displays it, with no authorized alternative | Use the local human-computer and specific-host labels as configured |
+   | Agent runs on a host | An agent runs the check on a remote build machine after the owner's separate approval | Record the execution host with the agent's work; don't use it as an owner-task label |
+
+   If the route is unverified, say what remains unknown rather than guessing a host. If there are two genuinely distinct owner actions, distinguish the exact asks; don't turn one approval into a task per surface or agent follow-up.
+
+4. Once the owner acts or the blocker no longer applies, record the outcome, remove obsolete blocker labels, and clear the card from active views. Complete the existing task only when its own action is resolved, following the closeout timing rule above when eligible. Don't mark the agent's implementation finished on the strength of the owner's response alone.
+
 ## Ownership boundaries
 
 - For project bugs, features, and substantial coding work, the owning repository's issue tracker is authoritative for the implementation plan, acceptance criteria, decisions, and delivery history.
