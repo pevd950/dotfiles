@@ -140,6 +140,7 @@ fi
 
 # Init starship prompt when the terminal supports it.
 if [[ "${TERM:-}" != "dumb" ]] && command -v starship >/dev/null 2>&1; then
+   [[ -r "$HOME/.config/zsh/starship-host.zsh" ]] && source "$HOME/.config/zsh/starship-host.zsh"
    eval "$(starship init zsh)"
 fi
 # Init shadowenv

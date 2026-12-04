@@ -39,6 +39,25 @@ class LayoutTests(unittest.TestCase):
         return subprocess.run(args, cwd=self.home, env=self.env, check=True,
                               capture_output=True, text=True, timeout=30).stdout
 
+    def test_starship_host_uses_one_safe_short_label(self):
+        result = self.run_command(
+            "zsh", "-fc", """
+            HOST=Lab-One.example.test
+            DOTFILES_HOST_COLOR=blue
+            export DOTFILES_HOST_RED=old
+            source ~/.config/zsh/starship-host.zsh
+            [[ $DOTFILES_HOST_BLUE == lab-one && $DOTFILES_HOST_ACTIVE == 1 && ! -v DOTFILES_HOST_RED ]] || exit 1
+            HOST='Lab%Two.example.test'
+            DOTFILES_HOST_COLOR='not a color'
+            source ~/.config/zsh/starship-host.zsh
+            for color in YELLOW CYAN BLUE MAGENTA GREEN RED WHITE BRIGHT_BLUE; do
+                name=DOTFILES_HOST_$color
+                if [[ -v $name ]]; then print -r -- ${(P)name}; fi
+            done
+            """,
+        )
+        self.assertEqual(result, "lab_two\n")
+
     def local_additions(self):
         old = self.home / ".zshrc_custom"
         (old / "bin").mkdir(parents=True)
