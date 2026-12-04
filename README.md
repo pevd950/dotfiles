@@ -43,7 +43,9 @@ Run `yadm bootstrap` only when you need setup changes applied.
 ### Terminal prompt
 
 Start a new Zsh session after pulling. The shared Starship prompt starts with a
-short, color-coded hostname, including outside SSH. The 🌐 marker means SSH. To pick a color instead of
+short, color-coded hostname chip. The 🌐 marker means SSH. Long commands show
+their duration on the right when the terminal is at least 72 columns wide.
+To pick a color instead of
 using the automatic palette, put this in the untracked
 `~/.config/zsh/custom/exports-local.zsh` (or `~/.zshrc_custom/exports-local.zsh`
 if still using the legacy layout):

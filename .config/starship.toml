@@ -17,13 +17,15 @@ ${env_var.DOTFILES_HOST_ORANGE}\
 $directory\
 ${env_var.DOTFILES_YADM_DIRTY}\
 $all"""
+right_format = '$cmd_duration'
 
 # Inserts a blank line between shell prompts
 add_newline = false
 
 # Replace the "❯" symbol in the prompt with "➜"
 [character] # The name of the module we are configuring is "character"
-success_symbol = "[➜](bold green)" # The "success_symbol" segment is being set to "➜" with the color "bold green"
+success_symbol = '[➜](bold)'
+error_symbol = '[➜](bold red)'
 
 # Disable the package module, hiding it from the prompt completely
 [package]
@@ -55,47 +57,53 @@ detect_folders = ["!Developer"]
 ssh_only = false
 detect_env_vars = ["!DOTFILES_HOST_ACTIVE"]
 ssh_symbol = '🌐'
-format = '[$ssh_symbol$hostname](bold cyan) '
+format = '[ $ssh_symbol$hostname ]($style) '
+style = 'bold fg:#122c32 bg:#a6dce4'
 
 [swift]
 # swift --version can invoke Xcode tooling on every redraw. Run it when needed.
 disabled = true
 
-[env_var.DOTFILES_HOST_YELLOW]
-format = '[$env_value]($style) '
+[cmd_duration]
+min_time = 5000
+format = '[$duration]($style)'
 style = 'bold yellow'
 
+[env_var.DOTFILES_HOST_YELLOW]
+format = '[ $env_value ]($style) '
+style = 'bold fg:#302710 bg:#e9d990'
+
 [env_var.DOTFILES_HOST_CYAN]
-format = '[$env_value]($style) '
-style = 'bold cyan'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#122c32 bg:#a6dce4'
 
 [env_var.DOTFILES_HOST_BLUE]
-format = '[$env_value]($style) '
-style = 'bold blue'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#182644 bg:#afc6ee'
 
 [env_var.DOTFILES_HOST_MAGENTA]
-format = '[$env_value]($style) '
-style = 'bold purple'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#32203c bg:#daafe7'
 
 [env_var.DOTFILES_HOST_GREEN]
-format = '[$env_value]($style) '
-style = 'bold green'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#17251b bg:#a6d4a0'
 
 [env_var.DOTFILES_HOST_RED]
-format = '[$env_value]($style) '
-style = 'bold red'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#381c21 bg:#ecafb4'
 
 [env_var.DOTFILES_HOST_WHITE]
-format = '[$env_value]($style) '
-style = 'bold white'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#252830 bg:#e0e3e8'
 
 [env_var.DOTFILES_HOST_BRIGHT_BLUE]
-format = '[$env_value]($style) '
-style = 'bold bright-blue'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#122b43 bg:#9bd4f7'
 
 [env_var.DOTFILES_HOST_ORANGE]
-format = '[$env_value]($style) '
-style = 'bold 208'
+format = '[ $env_value ]($style) '
+style = 'bold fg:#3a2415 bg:#f2ba8f'
 
 [env_var.DOTFILES_YADM_DIRTY]
 format = '[yadm:$env_value]($style) '
