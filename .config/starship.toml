@@ -1,26 +1,20 @@
 # Get editor completions based on the config schema
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Use custom format
-#format = """
-#[┌───────────────────>](bold green)
-#[│](bold green) $hostname$directory$rust$package: $git_branch$git_status$kubernetes$fill$azure
-#[└─> ](bold green)"""
-
-#format = """
-#$username\
-#$hostname\
-#$localip\
-#$kubernetes\
-#$helm\
-#$directory\
-#$git_branch\
-#$git_commit\
-#$git_state\
-#$git_metrics\
-#$git_status\
-#$azure\
-#"""
+# Render the host before the path; keep the other standard modules.
+format = """
+$username\
+$hostname\
+${env_var.DOTFILES_HOST_YELLOW}\
+${env_var.DOTFILES_HOST_CYAN}\
+${env_var.DOTFILES_HOST_BLUE}\
+${env_var.DOTFILES_HOST_MAGENTA}\
+${env_var.DOTFILES_HOST_GREEN}\
+${env_var.DOTFILES_HOST_RED}\
+${env_var.DOTFILES_HOST_WHITE}\
+${env_var.DOTFILES_HOST_BRIGHT_BLUE}\
+${env_var.DOTFILES_HOST_ORANGE}\
+$all"""
 
 # Inserts a blank line between shell prompts
 add_newline = false
@@ -55,20 +49,48 @@ disabled = true
 detect_folders = ["!Developer"]
 
 [hostname]
-ssh_symbol="🌐"
-format='[$ssh_symbol$hostname ](bold red)'
+# Fall back to the native hostname if the Zsh helper did not set a label.
+ssh_only = false
+detect_env_vars = ["!DOTFILES_HOST_ACTIVE"]
+ssh_symbol = '🌐'
+format = '[$ssh_symbol$hostname](bold cyan) '
 
-# [git_status]
+[swift]
+# swift --version can invoke Xcode tooling on every redraw. Run it when needed.
+disabled = true
 
-[custom.yadm]
-# Keep prompt evaluation read-only: yadm status can run auto-alt/auto-perms.
-# Show tracked filenames and status; skip untracked files and submodule inspection.
-command = '''
-repo=$(yadm introspect repo 2>/dev/null) || exit 0
-git --no-optional-locks --git-dir="$repo" --work-tree="$HOME" status --porcelain=v1 --untracked-files=no --ignore-submodules=all 2>/dev/null |
-  awk '{ status = substr($0, 1, 2); gsub(/ /, "", status); printf "%s%s %s", (NR > 1 ? ", " : ""), status, substr($0, 4) }'
-'''
-when = '[ "$PWD" = "$HOME" ] && command -v yadm >/dev/null 2>&1'
-shell = ["sh"]
-format = "([yadm:$output](bold yellow) )"
-disabled = false
+[env_var.DOTFILES_HOST_YELLOW]
+format = '[$env_value]($style) '
+style = 'bold yellow'
+
+[env_var.DOTFILES_HOST_CYAN]
+format = '[$env_value]($style) '
+style = 'bold cyan'
+
+[env_var.DOTFILES_HOST_BLUE]
+format = '[$env_value]($style) '
+style = 'bold blue'
+
+[env_var.DOTFILES_HOST_MAGENTA]
+format = '[$env_value]($style) '
+style = 'bold purple'
+
+[env_var.DOTFILES_HOST_GREEN]
+format = '[$env_value]($style) '
+style = 'bold green'
+
+[env_var.DOTFILES_HOST_RED]
+format = '[$env_value]($style) '
+style = 'bold red'
+
+[env_var.DOTFILES_HOST_WHITE]
+format = '[$env_value]($style) '
+style = 'bold white'
+
+[env_var.DOTFILES_HOST_BRIGHT_BLUE]
+format = '[$env_value]($style) '
+style = 'bold bright-blue'
+
+[env_var.DOTFILES_HOST_ORANGE]
+format = '[$env_value]($style) '
+style = 'bold 208'
