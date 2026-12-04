@@ -6,6 +6,9 @@
 .zshenv.local
 .codex/skills/*
 .claude/skills/*
+# Keep the live Claude configuration and migration backups host-local.
+/.claude/settings.json
+/.local/state/dotfiles/claude-settings-backups/
 .copilot/skills/*
 .config/agent-skills/skills/.DS_Store
 .agents/skills/private/

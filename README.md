@@ -40,6 +40,32 @@ yadm alt
 
 Run `yadm bootstrap` only when you need setup changes applied.
 
+### Keep Claude Code settings local
+
+The live `~/.claude/settings.json` is owned by each machine. Dotfiles track
+portable Claude instructions and commands, not runtime settings, hooks configured
+on a specific machine, or permission policies.
+
+Before pulling the commit that first removes this file from tracking, make a
+private local backup if the live file exists:
+
+```sh
+(
+  umask 077
+  dir="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/claude-settings-backups"
+  mkdir -p "$dir" &&
+    backup=$(mktemp "$dir/settings.XXXXXXXX.json") &&
+    cat "$HOME/.claude/settings.json" > "$backup" &&
+    cmp -s "$backup" "$HOME/.claude/settings.json" &&
+    printf 'Verified backup: %s\n' "$backup"
+)
+```
+
+If the pull refuses because of local edits, stop rather than forcing it. If the
+pull succeeds and the previous tracked copy is removed, restore your verified
+backup before using Claude Code. Do not overwrite an existing live file or add
+the backup to yadm. A new install does not create this setting file.
+
 ### Terminal prompt
 
 Start a new Zsh session after pulling. The shared Starship prompt starts with a

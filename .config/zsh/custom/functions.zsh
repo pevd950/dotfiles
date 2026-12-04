@@ -35,7 +35,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
   }
 fi
 
-# yadm function to auto-add Claude files
+# Stage portable Claude instructions, agents, and commands, not local settings.
 yadm-claude() {
 	        echo "Adding Claude files to yadm..."
 	        local file
@@ -44,7 +44,6 @@ yadm-claude() {
 
 	        files=(
 	                "$HOME/.claude/CLAUDE.md"
-	                "$HOME/.claude/settings.json"
 	        )
 
 	        if [[ -d "$HOME/.claude/agents" ]]; then
