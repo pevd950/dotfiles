@@ -56,8 +56,10 @@ Choices: `YELLOW`, `CYAN`, `BLUE`, `MAGENTA`, `GREEN`, `RED`, `WHITE`,
 `BRIGHT_BLUE`, or `ORANGE`. No per-host Starship config file is needed. An
 existing `STARSHIP_CONFIG` override still takes precedence.
 
-Use `ys` (`yadm status`) and `swift --version` on demand; the prompt no longer
-runs them during redraws.
+At home, `yadm:N` shows the latest cached count of changed tracked files. It
+refreshes in the background at most once a minute as you use the prompt; a
+missing badge can mean clean or not checked yet. Use `ys` (`yadm status`) for
+the exact list and `swift --version` when you need the toolchain version.
 
 ## Windows
 

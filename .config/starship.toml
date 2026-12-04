@@ -14,6 +14,8 @@ ${env_var.DOTFILES_HOST_RED}\
 ${env_var.DOTFILES_HOST_WHITE}\
 ${env_var.DOTFILES_HOST_BRIGHT_BLUE}\
 ${env_var.DOTFILES_HOST_ORANGE}\
+$directory\
+${env_var.DOTFILES_YADM_DIRTY}\
 $all"""
 
 # Inserts a blank line between shell prompts
@@ -94,3 +96,7 @@ style = 'bold bright-blue'
 [env_var.DOTFILES_HOST_ORANGE]
 format = '[$env_value]($style) '
 style = 'bold 208'
+
+[env_var.DOTFILES_YADM_DIRTY]
+format = '[yadm:$env_value]($style) '
+style = 'yellow'
