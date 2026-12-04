@@ -13,6 +13,7 @@ ${env_var.DOTFILES_HOST_GREEN}\
 ${env_var.DOTFILES_HOST_RED}\
 ${env_var.DOTFILES_HOST_WHITE}\
 ${env_var.DOTFILES_HOST_BRIGHT_BLUE}\
+${env_var.DOTFILES_HOST_ORANGE}\
 $all"""
 
 # Inserts a blank line between shell prompts
@@ -88,3 +89,7 @@ style = 'bold white'
 [env_var.DOTFILES_HOST_BRIGHT_BLUE]
 format = '[$env_value]($style) '
 style = 'bold bright-blue'
+
+[env_var.DOTFILES_HOST_ORANGE]
+format = '[$env_value]($style) '
+style = 'bold 208'

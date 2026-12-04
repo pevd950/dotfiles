@@ -7,13 +7,13 @@ _dotfiles_starship_host() {
     local -a colors=(YELLOW CYAN BLUE MAGENTA GREEN RED WHITE BRIGHT_BLUE)
     local color
     unset DOTFILES_HOST_ACTIVE
-    for color in "${colors[@]}"; do
+    for color in "${colors[@]}" ORANGE; do
         unset "DOTFILES_HOST_${color}"
     done
     [[ -n "$short_host" ]] || return 0
 
     local preferred=${(U)DOTFILES_HOST_COLOR}
-    if (( ${colors[(Ie)$preferred]} )); then
+    if [[ "$preferred" == ORANGE ]] || (( ${colors[(Ie)$preferred]} )); then
         color=$preferred
     else
         local -i pos byte hash=0

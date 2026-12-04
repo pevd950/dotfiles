@@ -43,10 +43,18 @@ Run `yadm bootstrap` only when you need setup changes applied.
 ### Terminal prompt
 
 Start a new Zsh session after pulling. The shared Starship prompt starts with a
-short, color-coded hostname, including outside SSH. If two hosts share a color,
-set `DOTFILES_HOST_COLOR` in the machine's ignored `exports-local.zsh` to one of
-`YELLOW`, `CYAN`, `BLUE`, `MAGENTA`, `GREEN`, `RED`, `WHITE`, or
-`BRIGHT_BLUE`. An existing `STARSHIP_CONFIG` override still takes precedence.
+short, color-coded hostname, including outside SSH. To pick a color instead of
+using the automatic palette, put this in the untracked
+`~/.config/zsh/custom/exports-local.zsh` (or `~/.zshrc_custom/exports-local.zsh`
+if still using the legacy layout):
+
+```zsh
+export DOTFILES_HOST_COLOR=BLUE
+```
+
+Choices: `YELLOW`, `CYAN`, `BLUE`, `MAGENTA`, `GREEN`, `RED`, `WHITE`,
+`BRIGHT_BLUE`, or `ORANGE`. No per-host Starship config file is needed. An
+existing `STARSHIP_CONFIG` override still takes precedence.
 
 Use `ys` (`yadm status`) and `swift --version` on demand; the prompt no longer
 runs them during redraws.

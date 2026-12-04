@@ -47,10 +47,13 @@ class LayoutTests(unittest.TestCase):
             export DOTFILES_HOST_RED=old
             source ~/.config/zsh/starship-host.zsh
             [[ $DOTFILES_HOST_BLUE == lab-one && $DOTFILES_HOST_ACTIVE == 1 && ! -v DOTFILES_HOST_RED ]] || exit 1
+            DOTFILES_HOST_COLOR=orange
+            source ~/.config/zsh/starship-host.zsh
+            [[ $DOTFILES_HOST_ORANGE == lab-one && ! -v DOTFILES_HOST_BLUE ]] || exit 1
             HOST='Lab%Two.example.test'
             DOTFILES_HOST_COLOR='not a color'
             source ~/.config/zsh/starship-host.zsh
-            for color in YELLOW CYAN BLUE MAGENTA GREEN RED WHITE BRIGHT_BLUE; do
+            for color in YELLOW CYAN BLUE MAGENTA GREEN RED WHITE BRIGHT_BLUE ORANGE; do
                 name=DOTFILES_HOST_$color
                 if [[ -v $name ]]; then print -r -- ${(P)name}; fi
             done
