@@ -52,7 +52,8 @@ detect_folders = ["!Developer"]
 # Fall back to the native hostname if the Zsh helper did not set a label.
 ssh_only = false
 detect_env_vars = ["!DOTFILES_HOST_ACTIVE"]
-format = '[$hostname](bold cyan) '
+ssh_symbol = '🌐'
+format = '[$ssh_symbol$hostname](bold cyan) '
 
 [swift]
 # swift --version can invoke Xcode tooling on every redraw. Run it when needed.

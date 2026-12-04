@@ -50,6 +50,10 @@ class LayoutTests(unittest.TestCase):
             DOTFILES_HOST_COLOR=orange
             source ~/.config/zsh/starship-host.zsh
             [[ $DOTFILES_HOST_ORANGE == lab-one && ! -v DOTFILES_HOST_BLUE ]] || exit 1
+            SSH_CONNECTION='192.0.2.1 1234 192.0.2.2 22'
+            source ~/.config/zsh/starship-host.zsh
+            [[ $DOTFILES_HOST_ORANGE == 🌐lab-one ]] || exit 1
+            unset SSH_CONNECTION
             HOST='Lab%Two.example.test'
             DOTFILES_HOST_COLOR='not a color'
             source ~/.config/zsh/starship-host.zsh

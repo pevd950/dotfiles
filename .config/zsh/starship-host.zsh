@@ -23,6 +23,9 @@ _dotfiles_starship_host() {
         done
         color=${colors[1 + ((hash ^ (hash >> 16)) % ${#colors})]}
     fi
+    if [[ -n "${SSH_CONNECTION:-}${SSH_CLIENT:-}${SSH_TTY:-}" ]]; then
+        short_host="🌐$short_host"
+    fi
     typeset -gx "DOTFILES_HOST_${color}=$short_host" DOTFILES_HOST_ACTIVE=1
 }
 _dotfiles_starship_host
