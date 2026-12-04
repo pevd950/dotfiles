@@ -81,7 +81,7 @@ class RenderTests(unittest.TestCase):
                    if not key.startswith(("SSH_", "DOTFILES_HOST_"))}
             env.update(HOME=home, TERM="xterm-256color", HOST_HELPER=str(HOST),
                        DOTFILES_HOST_COLOR="GREEN", STARSHIP_CONFIG=str(CONFIG),
-                       STARSHIP=STARSHIP, DOTFILES_YADM_DIRTY="2")
+                       STARSHIP=STARSHIP, STARSHIP_SHELL="zsh", DOTFILES_YADM_DIRTY="2")
             def prompt(command):
                 return subprocess.run([ZSH, "-fc", command], env=env, cwd=home, check=True,
                                       capture_output=True, text=True).stdout
