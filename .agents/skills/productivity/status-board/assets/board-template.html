@@ -28,7 +28,10 @@
   body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 var(--body); }
   .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
   header { display: grid; gap: 6px; margin-bottom: 16px; }
-  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  /* The stamp is one quiet line; the sources read and not read open on tap. */
+  .stamp { font-size: 12px; color: var(--muted); }
+  .stamp summary { cursor: pointer; width: fit-content; max-width: 100%; }
+  .stamp p { margin: 6px 0 0; max-width: 68ch; }
   h1 { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 5vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; margin-bottom: 22px; }
   .changed { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 12px 16px; margin-bottom: 22px; }
@@ -75,8 +78,13 @@
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">{{refreshed Wed Nov 11, 8:05 AM CT by REFRESHER · read: SOURCES · not read: GAPS}}</div>
     <h1>Where things stand</h1>
+    <details class="stamp">
+      <summary>{{Refreshed Wed Nov 11, 8:05 AM CT by REFRESHER · N sources not read}}</summary>
+      <p><strong>Read:</strong> {{SOURCES}}.</p>
+      <p><strong>Not read:</strong> {{GAPS, each with its reason}}.</p>
+      <!-- A correction adds one line here: <p>GitHub rows rechecked 9:10 AM by COORDINATOR.</p> -->
+    </details>
   </header>
 
   <nav class="links" aria-label="Daily surfaces">

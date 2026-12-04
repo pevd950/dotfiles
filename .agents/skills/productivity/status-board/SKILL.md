@@ -72,7 +72,7 @@ Check the page you are about to publish:
 
 ## Header stamp
 
-The header records who last refreshed the board, when, and from what, for example `refreshed Wed Nov 11, 8:05 AM CT by <refresher> · read: tasks, calendars, plans, GitHub · not read: household tasks (tool unavailable)`. A correction appends what it rechecked, for example `GitHub rows rechecked 9:10 AM by <coordinator>`. The next full refresh replaces the whole stamp.
+The header records who last refreshed the board, when, and from what. Keep it subtle: the title comes first, and the stamp sits under it as one small, muted line that says when, by whom and how many sources were not read, for example `Refreshed Wed Nov 11, 8:05 AM CT by <refresher> · 1 source not read`. The detail stays one tap away, collapsed by default: a Read line (`tasks, calendars, plans, GitHub`) and a Not read line (`household tasks (tool unavailable)`). On a document surface with no collapsing, put the one line under the title and the detail in a footnote at the end. A correction adds one line to the detail, for example `GitHub rows rechecked 9:10 AM by <coordinator>`. The next full refresh replaces the whole stamp.
 
 ## Finishing
 
