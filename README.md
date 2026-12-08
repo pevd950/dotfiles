@@ -40,6 +40,49 @@ yadm alt
 
 Run `yadm bootstrap` only when you need setup changes applied.
 
+### Keep Claude Code settings local
+
+The live `~/.claude/settings.json` is owned by each machine. Dotfiles track
+portable Claude instructions and commands, not runtime settings, hooks configured
+on a specific machine, or permission policies.
+
+Before pulling the commit that first removes this file from tracking, make a
+private local backup if the live file exists:
+
+```sh
+(
+  set -eu
+  umask 077
+  relative=".local/state/dotfiles/claude-settings-backups"
+  dir="$HOME/$relative"
+  # Old main may not ignore this directory yet. Protect it locally first.
+  cd "$HOME"
+  if ! yadm check-ignore -q -- "$relative/"; then
+    exclude=$(yadm rev-parse --path-format=absolute --git-path info/exclude)
+    test ! -L "$exclude"
+    printf '\n/%s/\n' "$relative" >> "$exclude"
+  fi
+  yadm check-ignore -q -- "$relative/settings.probe"
+  mkdir -p "$dir"
+  test ! -L "$dir"
+  backup=$(mktemp "$dir/settings.XXXXXXXX")
+  cat "$HOME/.claude/settings.json" > "$backup"
+  cmp -s "$backup" "$HOME/.claude/settings.json"
+  printf 'Verified backup: %s\n' "$backup"
+)
+```
+
+If the pull refuses because of local edits, stop rather than forcing it. If the
+pull succeeds and the previous tracked copy is removed, restore your verified
+backup before using Claude Code. Do not overwrite an existing live file or add
+the backup to yadm. A new install does not create this setting file.
+
+If a rollback would put this path back under version control, first back up
+and verify the current local file again. Use Git’s `--no-overwrite-ignore`
+option for the checkout, switch, or merge as applicable; stop if it would
+replace the ignored file. Do not run Claude until you have confirmed the
+local settings still match the verified copy.
+
 ### Terminal prompt
 
 Start a new Zsh session after pulling. The shared Starship prompt starts with a
