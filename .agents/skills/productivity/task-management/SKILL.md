@@ -25,7 +25,7 @@ Apply the user's current routing defaults when no stronger owner is established,
 1. Load the selected provider's owning skill or inspect its live tool schema. Link source material in the selected provider's documented field and format, applying user preferences rather than copying source content. For private sources, include only the brief context needed by the authorized audience.
 2. Before creating, inspect existing projects, lists, sections, labels/tags, and nearby related tasks when available, and place the task in the destination that fits. Never default to a generic Inbox when one fits.
 3. Search for an existing task and update it when one matches.
-4. Preserve recurrence, due dates, deadlines, priority, owners, structure, labels, and paused work; the one exception is retiming a task at closeout, below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
+4. Preserve recurrence, due dates, deadlines, priority, owners, structure, unrelated labels, and paused work. Update obsolete action-location labels only after verifying the new owner route. Retiming at closeout is covered below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
 5. Make the smallest authorized mutation and read it back. Report the chosen system and placement.
 
 The current request or an explicit standing grant can cover task creation and routine maintenance. Continue within that scope; draft commitments outside it.
@@ -70,9 +70,9 @@ Write the task as the user would have entered it, with fields carrying what is k
    | Specific host | A local prompt must be acted on at the machine that displays it, with no authorized alternative | Use the local human-computer and specific-host labels as configured |
    | Agent runs on a host | An agent runs the check on a remote build machine after the owner's separate approval | Record the execution host with the agent's work; don't use it as an owner-task label |
 
-   If the route is unverified, say what remains unknown rather than guessing a host. If there are two genuinely distinct owner actions, distinguish the exact asks; don't turn one approval into a task per surface or agent follow-up.
+   When a verified route changes, replace only obsolete routing labels, even while the task is open; for example, remove the former computer and host labels when phone is sufficient. If the route is unverified, say what remains unknown rather than guessing a host. If there are two genuinely distinct owner actions, distinguish the exact asks; don't turn one approval into a task per surface or agent follow-up.
 
-4. Once the owner acts or the blocker no longer applies, record the outcome, remove obsolete blocker labels, and clear the card from active views. Complete the existing task only when its own action is resolved, following the closeout timing rule above when eligible. Don't mark the agent's implementation finished on the strength of the owner's response alone.
+4. While the owner’s action is still required, keep the card active and update the blocker or dependency as it changes, even if a workaround unblocks part of the agent’s work. Clear the card and remove obsolete blocker labels only when the owner’s exact ask is resolved or no longer needed; record the outcome. Complete the existing task only when its own action is resolved, following the closeout timing rule above when eligible. Don't mark the agent's implementation finished on the strength of the owner's response alone.
 
 ## Ownership boundaries
 
