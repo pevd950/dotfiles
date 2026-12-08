@@ -40,6 +40,29 @@ yadm alt
 
 Run `yadm bootstrap` only when you need setup changes applied.
 
+### Terminal prompt
+
+Start a new Zsh session after pulling. The shared Starship prompt starts with a
+short, color-coded hostname chip. The 🌐 marker means SSH. Long commands show
+their duration on the right when the terminal is at least 72 columns wide.
+To pick a color instead of
+using the automatic palette, put this in the untracked
+`~/.config/zsh/custom/exports-local.zsh` (or `~/.zshrc_custom/exports-local.zsh`
+if still using the legacy layout):
+
+```zsh
+export DOTFILES_HOST_COLOR=BLUE
+```
+
+Choices: `YELLOW`, `CYAN`, `BLUE`, `MAGENTA`, `GREEN`, `RED`, `WHITE`,
+`BRIGHT_BLUE`, or `ORANGE`. No per-host Starship config file is needed. An
+existing `STARSHIP_CONFIG` override still takes precedence.
+
+At home, `yadm:N` shows the latest cached count of changed tracked files. It
+refreshes in the background at most once a minute as you use the prompt; a
+missing badge can mean clean or not checked yet. Use `ys` (`yadm status`) for
+the exact list and `swift --version` when you need the toolchain version.
+
 ## Windows
 
 From a separate Git checkout of this repo, preview and apply:

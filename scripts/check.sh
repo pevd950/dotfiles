@@ -27,6 +27,9 @@ zsh_files=(
   .zshrc
   .config/zsh/zshenv
   .config/zsh/zshrc
+  .config/zsh/starship-host.zsh
+  .config/zsh/starship-yadm.zsh
+  .config/zsh/starship-duration.zsh
   .config/zsh/custom/alias.zsh
   .config/zsh/custom/docker-compose-detection.zsh
   .config/zsh/custom/functions.zsh

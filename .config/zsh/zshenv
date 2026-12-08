@@ -3,6 +3,9 @@
 typeset -U path PATH
 
 [[ -d "/Applications/Codex.app/Contents/Resources" ]] && path=("/Applications/Codex.app/Contents/Resources" $path)
+# macOS SSH command sessions can start with a system-only PATH.
+# Keep /usr/local/bin available without overriding Homebrew or user tools.
+[[ "$OSTYPE" == darwin* && -d /usr/local/bin ]] && path+=(/usr/local/bin)
 [[ -d "/opt/homebrew/bin" ]] && path=("/opt/homebrew/bin" $path)
 [[ -d "$HOME/.local/bin" ]] && path=("$HOME/.local/bin" $path)
 [[ -d "$HOME/.zshrc_custom/bin" ]] && path=("$HOME/.zshrc_custom/bin" $path)
