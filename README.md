@@ -77,6 +77,12 @@ pull succeeds and the previous tracked copy is removed, restore your verified
 backup before using Claude Code. Do not overwrite an existing live file or add
 the backup to yadm. A new install does not create this setting file.
 
+If a rollback would put this path back under version control, first back up
+and verify the current local file again. Use Git’s `--no-overwrite-ignore`
+option for the checkout, switch, or merge as applicable; stop if it would
+replace the ignored file. Do not run Claude until you have confirmed the
+local settings still match the verified copy.
+
 ### Terminal prompt
 
 Start a new Zsh session after pulling. The shared Starship prompt starts with a
