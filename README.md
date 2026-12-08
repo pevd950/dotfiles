@@ -51,13 +51,24 @@ private local backup if the live file exists:
 
 ```sh
 (
+  set -eu
   umask 077
-  dir="$HOME/.local/state/dotfiles/claude-settings-backups"
-  mkdir -p "$dir" &&
-    backup=$(mktemp "$dir/settings.XXXXXXXX") &&
-    cat "$HOME/.claude/settings.json" > "$backup" &&
-    cmp -s "$backup" "$HOME/.claude/settings.json" &&
-    printf 'Verified backup: %s\n' "$backup"
+  relative=".local/state/dotfiles/claude-settings-backups"
+  dir="$HOME/$relative"
+  # Old main may not ignore this directory yet. Protect it locally first.
+  cd "$HOME"
+  if ! yadm check-ignore -q -- "$relative/"; then
+    exclude=$(yadm rev-parse --path-format=absolute --git-path info/exclude)
+    test ! -L "$exclude"
+    printf '\n/%s/\n' "$relative" >> "$exclude"
+  fi
+  yadm check-ignore -q -- "$relative/settings.probe"
+  mkdir -p "$dir"
+  test ! -L "$dir"
+  backup=$(mktemp "$dir/settings.XXXXXXXX")
+  cat "$HOME/.claude/settings.json" > "$backup"
+  cmp -s "$backup" "$HOME/.claude/settings.json"
+  printf 'Verified backup: %s\n' "$backup"
 )
 ```
 
