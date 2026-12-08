@@ -52,9 +52,9 @@ private local backup if the live file exists:
 ```sh
 (
   umask 077
-  dir="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/claude-settings-backups"
+  dir="$HOME/.local/state/dotfiles/claude-settings-backups"
   mkdir -p "$dir" &&
-    backup=$(mktemp "$dir/settings.XXXXXXXX.json") &&
+    backup=$(mktemp "$dir/settings.XXXXXXXX") &&
     cat "$HOME/.claude/settings.json" > "$backup" &&
     cmp -s "$backup" "$HOME/.claude/settings.json" &&
     printf 'Verified backup: %s\n' "$backup"
