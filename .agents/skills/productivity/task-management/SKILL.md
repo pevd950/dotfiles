@@ -25,7 +25,7 @@ Apply the user's current routing defaults when no stronger owner is established,
 1. Load the selected provider's owning skill or inspect its live tool schema. Link source material in the selected provider's documented field and format, applying user preferences rather than copying source content. For private sources, include only the brief context needed by the authorized audience.
 2. Before creating, inspect existing projects, lists, sections, labels/tags, and nearby related tasks when available, and place the task in the destination that fits. Never default to a generic Inbox when one fits.
 3. Search for an existing task and update it when one matches.
-4. Preserve recurrence, due dates, deadlines, priority, owners, structure, labels, and paused work; the one exception is retiming a task at closeout, below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
+4. Preserve recurrence, due dates, deadlines, priority, owners, structure, unrelated labels, and paused work. Update obsolete action-location labels only after verifying the new owner route. Retiming at closeout is covered below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
 5. Make the smallest authorized mutation and read it back. Report the chosen system and placement.
 
 The current request or an explicit standing grant can cover task creation and routine maintenance. Continue within that scope; draft commitments outside it.
@@ -53,6 +53,26 @@ Write the task as the user would have entered it, with fields carrying what is k
 - **Links:** each related record gets one labeled link that opens its native app on iPhone: the plan or document (the app link the document tool returns, such as a Craft `craftdocs://` link), the GitHub Issue or PR (its `github.com` URL opens the GitHub app), the source message or page. Use only link forms a tool returned or the user has verified.
 - **Tasks an agent raises for the user:** add a link to the chat that raised it and to the related plan or Issue, so the task shows what it belongs to. Use the host's own link to the session when it gives one. Otherwise the agent bus prints a verified one: `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (the helper ships inside the Codex Buddy Host app; `--agent peers` lists handles). With no verified link, name the chat by its title.
 - **Steps:** checklist steps are subtasks or a linked checklist, not a numbered description.
+
+## Owner-decision cards and human action location
+
+1. First verify what the owner must personally do and which available route actually supports it. Keep the agent's execution and follow-up in the owning plan or Issue. If agent work can proceed after a phone approval, the owner's task is to approve, not to run the work.
+2. Find or update the canonical task for that ask. In an authorized private plan, daily view, or status message, show a compact card that links to it, not a second actionable checkbox or backlog entry. Give the exact ask (action and target, or the decision and material options), the owner, why it blocks progress, where the owner acts, and verified links to the task, the originating chat, and the related plan or Issue when available. Include a by-time or deadline only if real; a routine "due today" task is not a deadline. Show separate agent follow-up only if useful. In public or unverified-audience updates, use a public-safe summary instead of the private card: omit private task, chat, and plan links; host names and topology; and sensitive blocker details.
+
+   **Card layout:** `<exact ask> | Owner: <role> | Where: <verified requirement> | By: <real deadline, if any> | Blocks: <dependency> | <task and source links>`.
+
+3. Classify the owner's step using the least restrictive verified option. Apply only existing labels that local routing configures for the requirement; otherwise use a short description. Don't expose private labels or host names in public records.
+
+   | Owner requirement | Schematic example | Task labeling |
+   | --- | --- | --- |
+   | Phone is sufficient | Confirm the specific change from a mobile-accessible review screen | No computer or host label |
+   | Any suitable computer | Use a desktop-only control that isn't tied to one machine | Use the local human-computer label; no host label |
+   | Specific host | A local prompt must be acted on at the machine that displays it, with no authorized alternative | Use the local human-computer and specific-host labels as configured |
+   | Agent runs on a host | An agent runs the check on a remote build machine after the owner's separate approval | Record the execution host with the agent's work; don't use it as an owner-task label |
+
+   When a verified route changes, replace only obsolete routing labels, even while the task is open; for example, remove the former computer and host labels when phone is sufficient. If the route is unverified, say what remains unknown rather than guessing a host. If there are two genuinely distinct owner actions, distinguish the exact asks; don't turn one approval into a task per surface or agent follow-up.
+
+4. While the owner’s action is still required, keep the card active and update the blocker or dependency as it changes, even if a workaround unblocks part of the agent’s work. Clear the card and remove obsolete blocker labels only when the owner’s exact ask is resolved or no longer needed; record the outcome. Complete the existing task only when its own action is resolved, following the closeout timing rule above when eligible. Don't mark the agent's implementation finished on the strength of the owner's response alone.
 
 ## Ownership boundaries
 
