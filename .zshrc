@@ -10,3 +10,10 @@ if [[ -d "$HOME/.grok" ]]; then
 fi
 # <<< grok installer <<<
 
+# Antigravity IDE is optional and installs under the current user's home.
+if [[ -d "$HOME/.antigravity-ide/antigravity-ide/bin" ]]; then
+  case ":$PATH:" in
+    *":$HOME/.antigravity-ide/antigravity-ide/bin:"*) ;;
+    *) export PATH="$HOME/.antigravity-ide/antigravity-ide/bin${PATH:+:$PATH}" ;;
+  esac
+fi
