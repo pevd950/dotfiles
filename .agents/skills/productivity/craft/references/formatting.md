@@ -17,6 +17,28 @@ A reference page reads best as: status or at-a-glance table, then sections, then
 
 Themes, fonts, covers and decorative separators are for when the user asks for a styled page. Explore the live options first (`blocks explore-themes`, `blocks explore-washi`, `blocks search-unsplash`) and read the styling back.
 
+## Workboard task headings
+
+Keep the task native. On an open workboard task, place one readable status label first in the heading, followed by a bold action, and a short ` · consequence or next move` only if it helps someone act. Craft Today renders the heading as written; details, owner and evidence stay in the task body or plan header. Keep existing tags and links in their established places. Use plain status words as well as color so the meaning survives a plain-text render.
+
+| Label | When it is true | Light / dark highlight |
+| --- | --- | --- |
+| In progress | An owner is actively working on it | `#3e63dd` / `#5983ff` |
+| Next | Ready but not yet started or not the current step | `#8e4ec6` / `#b07de8` |
+| Needs owner | Only the user can take the next action or make the decision; use the user's preferred display name where known | `#e5484d` / `#ff6369` |
+| Later | Queued but not the next action | `#8b8d98` / `#6f7180` |
+| On hold | Deliberately held; no action or restart is implied | Same neutral tones as Later; keep the label distinct |
+
+```markdown
+<highlight color="#8e4ec6" colorDark="#b07de8">**Next**</highlight> **Review the export** · check the empty state
+```
+
+For an external dependency or an unknown state, use an accurate existing status or a short plain label such as **Waiting** or **Status unverified**; do not make it look active or user-blocked. A completed or canceled task keeps its verified native state; never label it In progress or reopen it to change the look. Do not add a second, cosmetic checkbox, tag or clone to simulate a missing native feature.
+
+1. Read the existing task block and its current owner/evidence. Capture the task ID, heading, checkbox state, scheduled date, deadline, repeat and completion information, as applicable. Use the existing native task and leave its placement, children, links and ownership intact.
+2. For a formatting-only change, write a single heading using the structured block update with the original ID and only the heading Markdown plus any explicit style properties needed to preserve that block. Leave `taskInfo` and scheduling arguments out. On the MCP plugin use `blocks update --id <blockId> --json '{"markdown":"…"}'`; do not round-trip the read response wholesale. A native task may read back with a leading `- [ ]` or `- [x]`; do not send that marker for a heading-only change. `tasks update --markdown` can change the checkbox state. Use the established explicit state or date operation when that change is itself intended.
+3. Read the same task back and confirm one correct label, the preserved heading links/markup, and unchanged task metadata and children. For tasks scheduled today, also verify the task still appears with the intended label in Craft Tasks → Today when that surface is available. Keep a plain label if the transport cannot preserve the highlight; if it cannot safely preserve the task, leave it unchanged and report the gap. Going forward apply this on creation or substantive updates; do not churn the historical backlog just to restyle it.
+
 ## Markdown mechanics (API and plugin)
 
 - Markdown insertion is sensitive to newline shape. Pass real newlines, not literal `\n` sequences; read back and fix escaped `\n` artifacts.
@@ -33,7 +55,7 @@ Themes, fonts, covers and decorative separators are for when the user asks for a
 - A PUT that rewrites a caption must resend the `<caption>` tags, or the block falls back to body text.
 - Leave `taskInfo` out of formatting edits to a completed task: resending `state: done` resets its completion time, and sending `completedAt` alone reopens it.
 - Craft rate-limits rapid writes (HTTP 429 after roughly 15 quick calls); pace bulk edits or retry with backoff.
-- Inline highlights use Craft's named colors, not hex: `yellow`, `green`, `mint`, `cyan`, `blue`, `purple`, `pink`, `red`, `gray`, and gradients such as `gradient-blue`.
+- Inline highlights accept Craft named colors such as `yellow` and `purple`, and custom `color="#RRGGBB" colorDark="#RRGGBB"` pairs. Use a single highlight for a short status label, not the whole heading. Check the active transport's Markdown help before using gradients.
 
 ## Before handing off
 
