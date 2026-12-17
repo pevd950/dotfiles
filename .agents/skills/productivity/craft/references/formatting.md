@@ -26,7 +26,8 @@ Keep the task native. On an open workboard task, place one readable status label
 | In progress | An owner is actively working on it | `#3e63dd` / `#5983ff` |
 | Next | Ready but not yet started or not the current step | `#8e4ec6` / `#b07de8` |
 | Needs owner | Only the user can take the next action or make the decision; use the user's preferred display name where known | `#e5484d` / `#ff6369` |
-| On hold | Deliberately held; no action or restart is implied | `#60646c` / `#b0b4ba` |
+| Later | Queued but not the next action | `#8b8d98` / `#6f7180` |
+| On hold | Deliberately held; no action or restart is implied | Same neutral tones as Later; keep the label distinct |
 
 ```markdown
 <highlight color="#8e4ec6" colorDark="#b07de8">**Next**</highlight> **Review the export** · check the empty state
