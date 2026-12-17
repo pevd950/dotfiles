@@ -316,6 +316,7 @@ _VALUED_FLAGS = (
     "--notification-id",
     "--timeout",
     "--config",
+    "--provider",
 )
 _SWITCH_FLAGS = frozenset(_VALUED_FLAGS + ("--check", "--send", "--json", "--help", "-h"))
 
@@ -355,6 +356,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--notification-id", default="", help="Buddy notificationID; omit unless retrying")
     parser.add_argument("--timeout", type=int, default=30, help="Per-provider helper timeout in seconds")
     parser.add_argument("--config", default=None, help="Provider config TOML (default: example or user override)")
+    parser.add_argument("--provider", choices=sorted(RUNNERS), help="Use only this enabled CLI adapter")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON instead of text")
     raw = argv if argv is not None else sys.argv[1:]
     return parser.parse_args(_attach_valued_flags(raw))
@@ -374,6 +376,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         providers = load_providers(resolve_config_path(args.config))
+        if args.provider is not None:
+            providers = [spec for spec in providers if spec.id == args.provider and spec.enabled]
+            if len(providers) != 1:
+                raise ValidationError("Requested provider must be configured and enabled exactly once")
         results, status = run_fanout(mode, notification, providers)
     except (OSError, ValidationError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

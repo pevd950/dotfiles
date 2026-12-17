@@ -1,6 +1,6 @@
 interface:
   display_name: "Notify User"
-  short_description: "Fan out a structured handoff to enabled notification providers."
+  short_description: "Send one routine handoff, preferring native Codex Buddy."
   default_prompt: "Use $notify-user to send the configured user a concise handoff when work is done, blocked, or ready for review."
 
 policy:

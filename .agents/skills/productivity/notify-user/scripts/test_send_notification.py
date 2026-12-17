@@ -43,6 +43,34 @@ def write_helper(directory: Path, name: str, script: str) -> Path:
     return path
 
 
+class TargetedProviderTests(unittest.TestCase):
+    def test_selects_only_actionbuddy_even_when_other_providers_enabled(self):
+        with patch.object(
+            notify, "run_fanout", return_value=([ProviderResult("actionbuddy", "sent", "")], "sent")
+        ) as run:
+            self.assertEqual(notify.main([
+                "--send", "--provider=actionbuddy", "--config", str(EXAMPLE_CONFIG),
+                "--message", "safe test payload",
+            ]), 0)
+        self.assertEqual([item.id for item in run.call_args.args[2]], ["actionbuddy"])
+
+    def test_disabled_or_missing_target_does_not_widen(self):
+        for config in (
+            '[[providers]]\nid = "poke"\nenabled = true\n',
+            '[[providers]]\nid = "actionbuddy"\nenabled = false\n',
+        ):
+            with self.subTest(config=config), tempfile.TemporaryDirectory() as folder, patch.object(
+                notify, "run_fanout"
+            ) as run:
+                path = Path(folder) / "providers.toml"
+                path.write_text(config)
+                self.assertEqual(notify.main([
+                    "--check", "--provider", "actionbuddy", "--config", str(path),
+                    "--message", "safe test payload",
+                ]), 1)
+                run.assert_not_called()
+
+
 class ConfigTests(unittest.TestCase):
     def test_example_config_orders_actionbuddy_then_codexbuddy_then_poke_all_enabled(self):
         providers = notify.load_providers(EXAMPLE_CONFIG)
