@@ -24,6 +24,8 @@ Which system owns a commitment is the `task-management` skill's question; when C
 
 Two documents in Craft's Templates own the layout: `Example — Workboard` for a project workboard and `Plan page` for a plan. Read them fresh whenever you create or restructure either, and copy their structure and styling, replacing every placeholder and example. They are the only copy of the layout, so the user can change them in Craft; keep no copy of it here or anywhere else. A plan page is a task inside the workboard that opens as a page (`type: "page"` with `listStyle: "task"` through the API); a card is a page block with `textStyle: "card"` and a `cardLayout`; a colored callout is `decorations: ["callout"]` with a `#RRGGBB` `color`. Link your own chat in a header: a Claude Code session's `link` from `get_session`, a Codex thread's `codex://threads/<id>`, or Codex Buddy's `buddy_agent_link`; when none is verifiable, name the chat and say the link is unverified. What each part means is the [plan-execution](../plan-execution/SKILL.md) skill's job.
 
+Use [Workboard task headings](references/formatting.md#workboard-task-headings) when you create or update a native task row, plan-page task, or child step on a workboard. The heading should make sense in Craft Tasks → Today without opening the plan. This is a task-heading convention, not another copy of the document templates.
+
 ## Transport
 
 Two interchangeable transports: the Craft MCP plugin and Craft's direct HTTP API.
