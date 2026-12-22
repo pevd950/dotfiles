@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Fan out a structured user notification to enabled providers.
+"""Probe configured adapters or send one explicitly targeted notification.
 
-Callers should use this entrypoint instead of ActionBuddy, Poke, or Buddy MCP
-for routine handoffs. Provider order and enable flags live in config, not in
-workflow skills.
+Native Codex Buddy delivery belongs to the Host. See SKILL.md for consent,
+event receipts and fallback eligibility.
 """
 
 from __future__ import annotations
@@ -12,12 +11,14 @@ import argparse
 import json
 import os
 import re
+import sqlite3
 import stat
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Callable
 
+import receipts
 from adapters import ProviderResult, ValidationError
 from adapters import actionbuddy, codexbuddy, poke
 
@@ -47,6 +48,7 @@ class Notification:
     caller_namespace_id: str = DEFAULT_NAMESPACE
     notification_id: str = ""
     timeout: int = 30
+    event: tuple[str, str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -241,31 +243,7 @@ def validate_notification(notification: Notification) -> None:
         raise ValidationError("title must be a non-empty string")
 
 
-def aggregate_status(results: Iterable[ProviderResult], mode: str) -> str:
-    items = list(results)
-    attempted = [item for item in items if item.status != "disabled"]
-    if mode == "check":
-        if any(item.status == "failed" for item in attempted):
-            return "failed"
-        return "checked"
-
-    sent = [item for item in attempted if item.status == "sent"]
-    indeterminate = [item for item in attempted if item.status == "indeterminate"]
-    failed = [item for item in attempted if item.status == "failed"]
-    if sent:
-        first = attempted[0] if attempted else None
-        if first is not None and first.status == "failed":
-            return "fallback sent"
-        return "sent"
-    if indeterminate and not failed:
-        return "indeterminate"
-    if indeterminate and not sent:
-        return "indeterminate"
-    return "failed"
-
-
-def run_fanout(
-    mode: str,
+def check_providers(
     notification: Notification,
     providers: list[ProviderSpec],
     runners: dict[str, Callable[..., ProviderResult]] | None = None,
@@ -284,10 +262,39 @@ def run_fanout(
             results.append(ProviderResult(spec.id, "failed", "unknown provider id"))
             continue
         try:
-            results.append(runner(mode, notification, spec))
+            results.append(runner("check", notification, spec))
         except Exception:
-            results.append(ProviderResult(spec.id, "failed", "provider raised an unexpected error"))
-    return results, aggregate_status(results, mode)
+            status = "failed"
+            results.append(ProviderResult(spec.id, status, "provider raised an unexpected error"))
+    bad = any(item.status in {"failed", "indeterminate"} for item in results)
+    return results, "failed" if bad else "checked"
+
+
+def dispatch(note: Notification, spec: ProviderSpec, harness: str) -> ProviderResult:
+    validate_notification(note)
+    native = spec.id == "codexbuddy"
+    state, value = receipts.claim(note, spec, harness, probe=not native)
+    if state == "ready":
+        # A failed health check is safe to repeat. Claim after the check so
+        # expiry, revocation and competing writers are observed before send.
+        results, _ = check_providers(note, [spec])
+        if results[0].status != "checked":
+            return ProviderResult(spec.id, "unavailable", results[0].detail)
+        state, value = receipts.claim(note, spec, harness, version=value)
+    if value is None:
+        status = "indeterminate" if state == "in_flight" else state
+        return ProviderResult(spec.id, status, "existing receipt, no new attempt")
+    if native:
+        return ProviderResult(spec.id, "reserved", value)
+
+    # The claim survives any crash, including between provider success and commit.
+    try:
+        result = RUNNERS[spec.id]("send", note, spec)
+        outcome = result.status if result.status in ("sent", "indeterminate", "pending") else "held"
+        receipts.record(note, spec, harness, outcome, result.detail)
+    except Exception:
+        return ProviderResult(spec.id, "indeterminate", "reconcile with the dispatcher")
+    return ProviderResult(spec.id, outcome, result.detail)
 
 
 def redact_detail(detail: str) -> str:
@@ -316,8 +323,10 @@ _VALUED_FLAGS = (
     "--notification-id",
     "--timeout",
     "--config",
+    "--provider",
+    "--harness", "--task", "--event-type", "--revision",
 )
-_SWITCH_FLAGS = frozenset(_VALUED_FLAGS + ("--check", "--send", "--json", "--help", "-h"))
+_SWITCH_FLAGS = frozenset(_VALUED_FLAGS + ("--check", "--send", "--reserve-buddy", "--status", "--json", "--help", "-h"))
 
 
 def _is_recognized_switch(token: str) -> bool:
@@ -343,21 +352,49 @@ def _attach_valued_flags(argv: list[str]) -> list[str]:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="Validate and probe enabled providers without sending")
-    mode.add_argument("--send", action="store_true", help="Fan out to every enabled provider that can send")
+    mode.add_argument("--send", action="store_true", help="Send via one enabled --provider (actionbuddy or poke)")
+    mode.add_argument("--reserve-buddy", action="store_true", help="Claim once before native Buddy invocation")
+    mode.add_argument("--status", action="store_true", help="Inspect the receipt without dispatch")
+    parser.add_argument("--task", help="Canonical source task ID")
+    parser.add_argument("--event-type", help="Canonical event type")
+    parser.add_argument("--revision", help="Canonical source revision")
+    parser.add_argument("--harness", choices=receipts.HARNESSES, help="Actual calling harness")
     parser.add_argument("--title", default=DEFAULT_TITLE, help="Notification title")
     parser.add_argument("--subtitle", default=DEFAULT_SUBTITLE, help="Notification subtitle / reason")
-    parser.add_argument("--message", required=True, help="Notification body")
+    parser.add_argument("--message", default="", help="Notification body")
     parser.add_argument("--destination", default="", help="Optional HTTPS or codexbuddy destination for Buddy")
     parser.add_argument("--caller-namespace-id", default=DEFAULT_NAMESPACE, help="Buddy callerNamespaceID")
-    parser.add_argument("--notification-id", default="", help="Buddy notificationID; omit unless retrying")
+    parser.add_argument("--notification-id", default="", help="Canonical task, event and revision ID shared by producers")
     parser.add_argument("--timeout", type=int, default=30, help="Per-provider helper timeout in seconds")
     parser.add_argument("--config", default=None, help="Provider config TOML (default: example or user override)")
+    parser.add_argument("--provider", choices=sorted(RUNNERS), help="Use only this enabled CLI adapter")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON instead of text")
     raw = argv if argv is not None else sys.argv[1:]
-    return parser.parse_args(_attach_valued_flags(raw))
+    tokens = _attach_valued_flags(raw)
+    if sum(t == "--provider" or t.startswith("--provider=") for t in tokens) > 1:
+        parser.error("select exactly one provider")
+    args = parser.parse_args(tokens)
+    if args.send and args.provider not in ("actionbuddy", "poke"):
+        parser.error("--send requires --provider=actionbuddy or --provider=poke")
+    if args.reserve_buddy and args.provider != "codexbuddy":
+        parser.error("--reserve-buddy requires --provider=codexbuddy")
+    if not args.status and not args.message:
+        parser.error("--message is required")
+    if not args.check:
+        args.event = (args.task, args.event_type, args.revision)
+        try:
+            key = receipts.event_id(*args.event)
+        except ValidationError as exc:
+            parser.error(str(exc))
+        if args.notification_id and args.notification_id != key:
+            parser.error("mismatched notification ID")
+        args.notification_id = key
+        if not args.status and not args.harness:
+            parser.error("dispatch requires --harness")
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -371,11 +408,29 @@ def main(argv: list[str] | None = None) -> int:
         caller_namespace_id=args.caller_namespace_id,
         notification_id=args.notification_id,
         timeout=args.timeout,
+        event=getattr(args, "event", None),
     )
     try:
+        if args.status:
+            state, version = receipts.status(args.notification_id)
+            print(json.dumps(dict(notification_id=args.notification_id, state=state, version=version)))
+            return 0
         providers = load_providers(resolve_config_path(args.config))
-        results, status = run_fanout(mode, notification, providers)
-    except (OSError, ValidationError) as exc:
+        if args.provider is not None:
+            providers = [spec for spec in providers if spec.id == args.provider and spec.enabled]
+            if len(providers) != 1:
+                raise ValidationError("Requested provider must be configured and enabled exactly once")
+        if args.check:
+            results, status = check_providers(notification, providers)
+            if args.provider:
+                status = results[0].status
+        else:
+            result = dispatch(notification, providers[0], args.harness)
+            results, status = [result], result.status
+    except (OSError, sqlite3.Error):
+        print("ERROR: cannot access configuration or receipt store, reconcile first", file=sys.stderr)
+        return 1
+    except ValidationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
@@ -384,6 +439,7 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(
                 {
                     "notification_status": status,
+                    "notification_id": args.notification_id,
                     "providers": [
                         {"provider": item.provider, "status": item.status, "detail": redact_detail(item.detail)}
                         for item in results
@@ -397,7 +453,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if mode == "check":
         return 0 if status == "checked" else 1
-    return 0 if status in {"sent", "fallback sent", "indeterminate"} else 1
+    if status in ("indeterminate", "pending"):
+        return 3  # Delivery is possible. Reconcile before any retry.
+    if args.reserve_buddy:
+        return 0 if status == "reserved" else 1
+    return 0 if status == "sent" else 1
 
 
 if __name__ == "__main__":

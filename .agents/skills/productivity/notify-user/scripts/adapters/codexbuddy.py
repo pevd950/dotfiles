@@ -23,8 +23,8 @@ MCP_CONFIG_HINTS = (
 )
 HOST_MARKERS = ("codex-buddy-mcp", "codex-buddy", "buddy_send_custom_notification", "buddy_host_status")
 APPROVAL_GATE = (
-    "approval_gate: buddy_send_custom_notification requires explicit user approval; "
-    "this adapter does not invoke Buddy MCP or invent a Host send path"
+    "Native buddy_send_custom_notification requires explicit user approval in this chat "
+    "or verified Host opt-in for the calling harness. This adapter only probes availability."
 )
 
 
@@ -96,7 +96,6 @@ def run(
         return ProviderResult(
             "codexbuddy",
             "checked",
-            "Host/MCP looks present; fields valid; send still requires explicit user approval "
-            "for buddy_send_custom_notification",
+            f"Host/MCP hints present. Fields valid. {APPROVAL_GATE}",
         )
     return ProviderResult("codexbuddy", "skipped", APPROVAL_GATE)

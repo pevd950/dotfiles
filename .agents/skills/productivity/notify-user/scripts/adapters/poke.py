@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +39,8 @@ def run(mode: str, notification: Notification, spec: ProviderSpec, **_kwargs) ->
         return ProviderResult("poke", "skipped", "POKE_API_KEY is not set")
 
     helper = Path(spec.helper) if spec.helper else default_helper()
+    if not helper.is_file():
+        return ProviderResult("poke", "failed", "helper not found")
     command = [
         sys.executable,
         str(helper),
@@ -61,5 +64,10 @@ def run(mode: str, notification: Notification, spec: ProviderSpec, **_kwargs) ->
         return ProviderResult("poke", "indeterminate", "helper timed out")
 
     if completed.returncode == 0:
-        return ProviderResult("poke", "checked" if mode == "check" else "sent", "helper ok")
+        if mode == "check":
+            return ProviderResult("poke", "checked", "helper ok")
+        if re.match(r"HTTP 2[0-9]{2}(?:\n|$)", completed.stdout):
+            return ProviderResult("poke", "pending", "webhook accepted, delivery unconfirmed")
+    if mode == "send":
+        return ProviderResult("poke", "indeterminate", "delivery unconfirmed")
     return ProviderResult("poke", "failed", f"helper failed (exit {completed.returncode})")

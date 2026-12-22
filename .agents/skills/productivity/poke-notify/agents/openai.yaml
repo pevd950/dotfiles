@@ -1,6 +1,6 @@
 interface:
   display_name: "Poke Notify"
-  short_description: "Poke webhook for $notify-user; default-on, key soft-skip."
+  short_description: "Poke webhook for explicit requests through $notify-user."
   icon_small: "./assets/poke-notify-icon.svg"
   icon_large: "./assets/poke-notify-icon.png"
   brand_color: "#DB2777"

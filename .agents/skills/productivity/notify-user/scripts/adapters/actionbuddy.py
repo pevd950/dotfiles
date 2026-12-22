@@ -39,11 +39,12 @@ def default_helper() -> Path:
 
 def classify(returncode: int, stdout: str, stderr: str) -> str:
     text = f"{stdout}\n{stderr}"
-    if returncode == 0 and "OK:" in stdout:
+    if returncode == 0 and stdout.startswith("OK:"):
         return "ok"
-    if returncode != 0 and (
-        "Shortcut failed with exit" in text or "is not listed by shortcuts" in text
-    ):
+    # A Shortcut may deliver before a later action exits unsuccessfully.
+    if "Shortcut failed with exit" in text:
+        return "indeterminate"
+    if returncode != 0 and "is not listed by shortcuts" in text:
         return "failed"
     if "timed out" in text:
         return "indeterminate"
@@ -53,9 +54,7 @@ def classify(returncode: int, stdout: str, stderr: str) -> str:
         return "indeterminate"
     if any(marker in text for marker in INDETERMINATE_MARKERS):
         return "indeterminate"
-    if returncode == 0:
-        return "ok"
-    return "failed"
+    return "failed" if returncode else "indeterminate"
 
 
 def _cli_option(name: str, value: object) -> str:
@@ -93,6 +92,12 @@ def run(mode: str, notification: Notification, spec: ProviderSpec, **_kwargs) ->
         return ProviderResult("actionbuddy", "indeterminate", "helper timed out")
 
     status = classify(completed.returncode, completed.stdout, completed.stderr)
+    if mode == "send" and status != "ok":
+        # Once the helper starts, diagnostics can include post-delivery
+        # wiring checks. Only a missing executable proves no invocation.
+        if completed.stderr.startswith("ERROR: shortcuts executable not found;"):
+            return ProviderResult("actionbuddy", "skipped", "ActionBuddy unavailable")
+        return ProviderResult("actionbuddy", "indeterminate", "delivery unconfirmed")
     if status == "ok":
         reported = "checked" if mode == "check" else "sent"
         return ProviderResult("actionbuddy", reported, "helper ok")

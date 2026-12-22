@@ -1,73 +1,46 @@
 ---
 name: notify-user
-description: "Fan out a structured handoff to the configured user's enabled notification providers; use for completion, blocker, ready-for-review, or other routine relays. Every routine notification goes through this skill, which wraps ActionBuddy, Poke, and Buddy MCP."
+description: "Send one routine blocker, completion or review handoff through the designated dispatcher. Prefer native Codex Buddy. Use ActionBuddy for authorized fallback and Poke on explicit request."
 ---
 
 # Notify User
 
-The single caller-facing notification skill. Workflows load this skill and run its fan-out script; ActionBuddy, Poke, and Buddy MCP are reached through it.
+Keep the main work moving if delivery is unavailable. Automatic turn alerts are separate. Check the source task, current revision, prior alerts and owner before dispatch. Keep the title, status and next action phone-readable. Exclude secrets. Buddy limits title, subtitle and body to 120, 160 and 560 UTF-8 bytes.
 
-This fan-out is separate from an agent's own native turn notifications (for example Codex Desktop/TUI/`notify`-hook notifications), which stay automatic.
+## One owner and one receipt
 
-`actionbuddy-notify` and `poke-notify` are provider implementations (repair docs + helpers). Codex Buddy custom notify remains Host/MCP-owned and still requires **explicit user approval** — this skill does not invent a bypass.
+Route every producer to the same trusted dispatcher account on one host. Use the exact canonical source task ID, event type and material revision supplied by the owner across routes, chats and producers. Set `note.event` to that triple and `note.notification_id` to `receipts.event_id(*note.event)`. The CLI derives the same ID and rejects aliases. Keep the same caller namespace, harness, destination and payload. A new attempt is never a new event. Use a separate event for a genuinely new decision.
 
-## Fields
+The dispatcher uses [receipts.py](scripts/receipts.py) at `~/.local/state/notify-user/events.sqlite3` on local storage. Only the owner provisions it once with `initialize()`. Other hosts forward the event to that owner. Hold if routing, the ledger or consent is unavailable. Never create a replacement database after a failed read or sync SQLite between hosts.
 
-Pass the rich shape once. Adapters degrade:
+1. Verify current authority at the original source and check for holds. A reminder instruction makes a handoff due. Buddy requires explicit approval for this send in the calling chat or the actual harness enabled under Codex Buddy Host → Notifications without asking. Verify in those settings or a supported authoritative readback. A healthy Host or enabled adapter is insufficient.
+2. The trusted owner alone calls `prepare(note, spec, harness, consent, proof, expires)` with the exact CLI Notification, enabled ProviderSpec, real harness, consent kind below, verified source reference and short Unix expiry. Retain the exact original payload, provider spec and source evidence privately for reconciliation, even if the active configuration changes. The ledger hashes the reference and payload binding. It serializes cooperative producers and cannot authenticate a caller sharing the account. Use a trusted dispatcher with controlled configuration and helpers. Recheck holds before claiming. Record a revoked ready grant as held.
+3. Inspect with `--status --task=… --event-type=… --revision=…` without probing or dispatching. A failed preflight reports unavailable and leaves the event ready for a fresh check. Only a ready event can change routes. After re-verifying consent and source state, call `prepare` with `replace_version` equal to its observed version to renew expiry or select an independently authorized route. A conflicting claim or version change stops replacement.
+4. Claim immediately before dispatch. Only the winning process may invoke the selected route. A committed claim survives process death. Existing receipts suppress new attempts. Reconcile a missing result with the original provider and exact IDs. The owner calls `record(note, spec, harness, outcome, evidence)` with the verified result reference. Never expire an in-flight claim or substitute another route because a receipt is missing.
 
-| Field | CLI | Notes |
-| --- | --- | --- |
-| title | `--title` | Your agent name and the title of the thread or session you are in, as `<agent> · <thread title>`, for example `Codex · Stuff holiday sharing` (script default `Codex`). Buddy allows 120 bytes, so shorten a long thread title; with no thread title, use the project and a few words on the task. ActionBuddy + Buddy; Poke folds into the paragraph |
-| subtitle | `--subtitle` | Status or reason, for example `Ready` or `Blocked` (script default `Codex`). ActionBuddy + optional Buddy (≤160 bytes); Poke folds |
-| message / body | `--message` (required) | Phone-readable handoff; Buddy ≤560 bytes |
-| destination | `--destination` | Optional HTTPS or portable `codexbuddy:` URL (Buddy only) |
-| callerNamespaceID | `--caller-namespace-id` (default `notify-user`) | Buddy idempotency; keep stable per task/assistant |
-| notificationID | `--notification-id` | Buddy idempotency; reuse only for retries/corrections |
+| Evidence before or after dispatch | Owner action |
+| --- | --- |
+| Explicit approval in this chat | Prepare Buddy with `chat`. Omit standing. |
+| Verified harness opt-in | Prepare Buddy with `host-opt-in`. Use standing true. The Host enforces limits. |
+| Consent denied or unclear | Hold. No fallback. |
+| Exact Host response of `not_opted_in` or `standing_rate_limited` to a standing attempt | Stop. Only the owner can call `host_refusal(note, spec, harness, version, code, evidence)` with the verified response and version saved before that call. Once resolved, fresh consent and matching version permit reauthorization of the identical Buddy binding only. |
+| Buddy unavailable before any claim and independently authorized fallback | Prepare only ActionBuddy with `authorized-fallback`. |
+| Explicit request for Poke | Prepare only Poke with `explicit-poke`. |
+| Accepted, pending or duplicate acceptance | Record pending until confirmed sent. |
+| Timeout, ambiguous error or interruption | Keep indeterminate or in flight. Reconcile the same IDs. No automatic retry. |
+| Confirmed success or definitive rejection | Record sent or held respectively. No automatic reopening. Reconcile any exceptional provider-side retry under the same IDs. |
 
-Write a concise handoff: status, concrete context, plain-text URLs (not Markdown), and the next action — or say none is needed. Keep secrets out of the text; it transits provider services and a local temp file.
+## Entry points
 
-## Workflow
-
-1. Compose the structured fields above.
-2. Validate, then send:
+Inventory enabled adapters with `--check`. A named probe requires a positive result. Native Buddy probes only validate local hints and fields. Example syntax for a named probe:
 
 ```bash
 python3 "$HOME/.agents/skills/productivity/notify-user/scripts/send_notification.py" \
-  --check --title="<agent> · <thread title>" --subtitle=Ready --message="..."
-python3 "$HOME/.agents/skills/productivity/notify-user/scripts/send_notification.py" \
-  --send --title="<agent> · <thread title>" --subtitle=Ready --message="..."
+  --check --provider=actionbuddy --json --title="Agent · Project" --subtitle=Ready --message="Review the change."
 ```
 
-Prefer `--flag=value` for title, subtitle, and message so a body like `--blocked` is not parsed as a new option. Space-separated `--message "$value"` still works. If the value itself is a CLI switch (`--check`, `--json`, …), use the equals form (`--message=--check`).
+For prepared events include the exact fields, `--task`, `--event-type`, `--revision`, `--caller-namespace-id` and `--harness`. Use `--reserve-buddy --provider=codexbuddy` and call native `buddy_send_custom_notification` only for a fresh `reserved` result with matching consent. Save the in-flight version with `--status` before invoking Buddy. Pass the same IDs, actual harness and exact fields. The CLI never sends through Buddy.
 
-Optional: `--config PATH`, `--json`, `--destination`, `--caller-namespace-id`, `--notification-id`.
+For a prepared CLI route use `--send --provider=actionbuddy` or `--send --provider=poke`. The dispatcher probes only the selected helper before sending. Exit 0 reports checked, reserved or sent according to mode. Exit 1 means held, invalid or unavailable, 2 means usage error, 3 means pending or possible delivery. Inspect the receipt after any interruption or error. Poke HTTP acceptance alone leaves delivery pending.
 
-3. Report `notification_status` as one of `sent` · `indeterminate` · `failed` · `fallback sent` (plus `checked` for `--check`). If notify fails, continue the main task and its durable writes.
-
-## Provider config
-
-Providers are an ordered list with enable flags. Bundled default:
-
-`~/.agents/skills/productivity/notify-user/config/providers.example.toml`
-
-- ActionBuddy: enabled
-- CodexBuddy: enabled (soft-skips when Host/MCP is unavailable)
-- Poke: enabled (soft-skips when `POKE_API_KEY` is unset)
-
-Override with `$XDG_CONFIG_HOME/notify-user/providers.toml` or `NOTIFY_USER_CONFIG`. See the [example provider config](config/providers.example.toml).
-
-## Provider behavior
-
-**ActionBuddy** — wraps `actionbuddy-notify` (`shortcuts run` + structured Shortcut Input). Missing Shortcuts DB / non-macOS → `skipped`. Sqlite TCC / unreadable DB → warn and still `--check` via `shortcuts list` / `--send` via `shortcuts run` (`checked` / `indeterminate` / `sent`; sqlite access never fails the fan-out). `shortcuts run` timeout → `indeterminate`. Repair the shortcut with the `actionbuddy-notify` skill.
-
-**CodexBuddy** — probe-only until a dedicated Host/MCP send path is stable. Soft-skip when `codex-buddy-mcp` / Host config is absent. Field-limit or ID/destination mismatches also skip (they must not fail `--check` while this adapter cannot send). **Approval gate:** `buddy_send_custom_notification` may run only after the user explicitly asks for or approves an externally visible Buddy handoff in this session. This adapter never invokes that MCP tool and never talks to the Host over an invented HTTP/CLI send path. Do not set an env var or flag to bypass the gate.
-
-**Poke** — wraps `poke-notify` after folding title/subtitle into one `message`. Enabled by default. Soft-skip when `POKE_API_KEY` is unset; the key is read from the environment.
-
-Fan-out tries every **enabled** provider and soft-skips unavailable ones. `fallback sent` means the first enabled provider **failed** and a later **enabled** provider succeeded.
-
-## Failure handling
-
-- Sandboxed Shortcuts / network errors: retry the same validated payload with the session's approved escalation when policy permits; still failing → report a redacted blocker and continue.
-- Report a Codex Buddy handoff as sent only when Buddy MCP actually sent it after explicit approval (outside this script).
-- Report per-provider lines plus one `notification_status`; leave helper stderr out, since it may contain secrets.
+The [example](config/providers.example.toml) lists available adapters. Override with `$XDG_CONFIG_HOME/notify-user/providers.toml` or `NOTIFY_USER_CONFIG`. ActionBuddy needs a working Shortcut and Poke needs its configured key. Report redacted results.
