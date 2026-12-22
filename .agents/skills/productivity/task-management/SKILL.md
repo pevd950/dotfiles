@@ -38,7 +38,7 @@ The named project owner maintains one workboard row or plan per delegated outcom
 
 ### One writer per decision
 
-1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. Without a thread, use the stable assistant identity and original canonical record. Never invent a chat link. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
+1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. When no chat exists, use the verified responsible assistant and stable originating workboard or task ID. Keep that identity and authority if a chat is linked later. An inaccessible chat is not an absent one. Never invent a chat link. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
 2. Reuse the task ID. Suppress a resolved request and recheck authority for changed scope, a different revision or a spent grant. Task completion, a label or an unverified comment cannot authorize a release. Verify the user's decision through the authorized channel for that exact action.
 3. On a missed checkpoint, verify the latest owner evidence and nudge that owner once within scope. Ordinary silence or a failed read proves nothing. Surface an urgent verified blocker once without waiting for reconciliation.
 4. Only a designated fallback may take over after verifying the owner is stale or unavailable. Record the reason, decision, writer, time and handback condition in the existing workboard. Confirm exclusive ownership before writing. If another writer may still be acting, defer the mutation and reconcile with the lead. Return ownership explicitly.
@@ -86,9 +86,9 @@ Write the task as the user would have entered it, with fields carrying what is k
 
 ## Decision detail
 
-For a complex choice, use a section or nested page in the existing private Craft plan. Title it with the decision in the user's words. Lead with the exact action, target, revision and scope. State the recommendation and why, material alternatives and tradeoffs, what waits, and how to act. Link evidence and the originating chat. Include a deadline only when real. Record the verified answer, scope and time there.
+For a complex choice, use a section or nested page in the existing private Craft plan. Title it with the decision in the user's words. Lead with the exact action, target, revision and scope. State the recommendation and why, material alternatives and tradeoffs, what waits, and how to act. Link evidence and the originating chat when available. Include a deadline only when real. Record the verified answer, scope and time there.
 
-Keep the personal task short. Link to the decision and originating chat, and link back to the task from the plan. Check that each link opens the intended item on the user's device and distinguish read-only access from a working reply or approval route. If unverified, name the destination and the gap. Never invent a link.
+Keep the personal task short. Link to the decision and verified origin, and link back to the task from the plan. For a threadless origin, name the responsible assistant and link the original record. Check that each link opens the intended item on the user's device and distinguish read-only access from a working reply or approval route. If unverified, name the destination and the gap. Never invent a link.
 
 ## Owner-decision cards and human action location
 
