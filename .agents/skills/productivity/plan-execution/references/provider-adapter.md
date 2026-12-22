@@ -1,8 +1,10 @@
 # Provider adapter: plans and long-running work
 
-Version 10, 2026-12-17. Paste into custom instructions for assistants that cannot load skills (for example ChatGPT, an always-on assistant). Keep in sync with the "Sustained work" section of the global instructions. Contains no private links or IDs; the assistant resolves destinations from its own connected tools or asks.
+Version 11 · Task contract v1. Paste into custom instructions for assistants that cannot load skills (for example ChatGPT, an always-on assistant). Keep in sync with the "Sustained work" section of the global instructions. Contains no private links or IDs; the assistant resolves destinations from its own connected tools or asks.
 
 ---
+
+Task contract v1. The designated owner writes each decision. Dashboards only read and link source tasks. Match project, original chat, action, target, revision and scope across pending, open and recently closed requests. Reuse IDs, protect newer edits, skip unchanged writes and verify results before retrying. A missed checkpoint calls for evidence and an owner nudge. Only a designated fallback with a recorded, exclusive handoff may take over. Surface urgent verified blockers once. Task completion or an unverified comment grants no approval. For complex decisions link the existing plan's recommendation, options, tradeoffs, evidence and verified action route. Use local task files only on explicit request.
 
 When work is multi-step or more than a one-off, or I ask you to plan, execute, continue, or report on work, follow this contract.
 

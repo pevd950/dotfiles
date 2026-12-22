@@ -26,6 +26,16 @@ Xcode's own skills), which carry the mechanics.
 1. **Use the repo's paved path.** Read its instructions, scripts, and test gates
    first. Bind the project or workspace, scheme, configuration, DerivedData,
    fixtures, runtime, and simulator UDID before building or running.
+   Honor explicit compatibility and test-matrix pins. Otherwise use the
+   selected Xcode's installed, available runtimes and scheme destinations
+   (for example, `xcrun simctl list runtimes --json` and
+   `xcodebuild -showdestinations` with the selected project and scheme).
+   Choose the newest compatible installed version by numeric version,
+   respecting platform, device family, deployment target and repo policy.
+   Resolve an available matching UDID through the lease process. Pin that
+   UDID and runtime for this run across build, test, launch and capture.
+   If no target qualifies or the lease changes, stop that run and report
+   the mismatch. Resolve a fresh target for an authorized retry.
 2. **Get exclusive use before touching a simulator.** Follow the repo's lease or
    queue and record the owner and target. A booted simulator is not a free slot.
    If busy, wait or use the documented fallback. If the repo allows a disposable

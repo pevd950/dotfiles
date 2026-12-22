@@ -1,6 +1,6 @@
 ---
 name: task-management
-description: Choose and operate the user's intended task or work-tracking system without coupling note, calendar, or project skills to one provider. Use for creating, capturing, updating, organizing, completing, or linking tasks and commitments; task-manager selection; Inbox placement; quick-add handoffs; GitHub Issues for bugs or implementation work; or deciding between a task manager, home lists, document checklists, and project trackers.
+description: Choose and operate the user's intended task or work-tracking system without coupling note, calendar, or project skills to one provider. Use for decisions, ownership handoffs, status reconciliation, creating, capturing, updating, organizing, completing, or linking tasks and commitments; task-manager selection; Inbox placement; quick-add handoffs; GitHub Issues for bugs or implementation work; or deciding between a task manager, home lists, document checklists, and project trackers.
 ---
 
 # Task Management
@@ -32,6 +32,34 @@ The current request or an explicit standing grant can cover task creation and ro
 
 Use realistic next actions and show blocking dependencies. Keep permanent guidance as reference, not tasks. New tasks are due today unless the user gives another date or says later; keep real dates and deadlines, and leave unfinished work's dates as they are.
 
+## Task contract v1
+
+The named project owner maintains one workboard row or plan per delegated outcome and one personal task per distinct user action when needed. A dashboard reads and links these records. A worker reports to the owner unless explicitly assigned the writing role. Refreshing a view grants no source-task writes, including through a parent or helper. Use a plugin-local task file only when the user explicitly chose it for that work.
+
+### One writer per decision
+
+1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
+2. Reuse the task ID. Suppress a resolved request and recheck authority for changed scope, a different revision or a spent grant. Task completion, a label or an unverified comment cannot authorize a release. Verify the user's decision through the authorized channel for that exact action.
+3. On a missed checkpoint, verify the latest owner evidence and nudge that owner once within scope. Ordinary silence or a failed read proves nothing. Surface an urgent verified blocker once without waiting for reconciliation.
+4. Only a designated fallback may take over after verifying the owner is stale or unavailable. Record the reason, decision, writer, time and handback condition in the existing workboard. Confirm exclusive ownership before writing. If another writer may still be acting, defer the mutation and reconcile with the lead. Return ownership explicitly.
+5. Recheck the writer, pending operations and latest record immediately before a write, including after approval delays. Preserve newer user and owner edits. Skip unchanged fields. Use conditional writes when supported. Read back each change and resolve uncertain outcomes before retrying, especially creates.
+
+### Shared task status
+
+Capture a missing next action only when a user-confirmed commitment or actual dependency makes the owner and outcome clear; search first and leave brainstorming out. Keep one canonical record per responsibility.
+
+- **Next** is ready but not started; **In progress** requires evidence that someone is advancing it. An assignment, open chat or timestamp alone is not proof.
+- **Needs owner** means the user can do a specific action or make a decision now. Put the exact ask, verified evidence and next owner up front. **Waiting** names a pending dependency; **Blocked** names what must change to proceed. Neither automatically requires user action.
+- **Later or On hold** is deliberately deferred. **Done** requires evidence for this exact acceptance criterion. Use **Status unverified** when coverage is missing.
+
+Keep pickup request, accepted ownership, execution state and machine dependency separate. Use local label and filter mappings; an intake label is not permission. Keep acknowledged ownership while responsible for a waiting item; clear active status when work stops and ownership when handed back. Use a machine label only for an actual requirement. Fall back to short text when the provider lacks a matching field; do not clone the task.
+
+When supported, surface verified agent activity separately from the user's task status. An agent can be actively clearing a prerequisite while the user-facing action stays blocked. Clear the activity signal when the owner finishes a checkpoint, becomes idle, or evidence grows stale; leave a short last result and next step instead.
+
+At each material change, record the current owner, verified outcome, evidence time and next checkpoint in the workboard. Distinguish when work happened from when it was checked. Preserve last verified facts when sources disagree and identify the missing check. Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings) and existing local labels. Use plain status text for an unmapped state. Preserve unrelated tags and dates.
+
+Use project or list descriptions for durable context and canonical links, sections for meaningful work groups, and comments for dated decisions. Use native flags and priority for personal work. Link engineering acceptance to the issue or PR and delegated progress to its workboard. Reconcile recent changes and a bounded backlog slice rather than treating age as evidence or copying all status across tools.
+
 ## Closing with the real time
 
 When you complete a one-off, all-day task in the task manager for the user, and evidence shows when the user or the agent started and finished the work in one continuous sitting, give the task that time before closing it so calendar views show when the work happened. This exception applies while the task manager is bound to Todoist; if the binding changes, apply it to the new provider only after the user approves that.
@@ -53,6 +81,12 @@ Write the task as the user would have entered it, with fields carrying what is k
 - **Links:** each related record gets one labeled link that opens its native app on iPhone: the plan or document (the app link the document tool returns, such as a Craft `craftdocs://` link), the GitHub Issue or PR (its `github.com` URL opens the GitHub app), the source message or page. Use only link forms a tool returned or the user has verified.
 - **Tasks an agent raises for the user:** add a link to the chat that raised it and to the related plan or Issue, so the task shows what it belongs to. Use the host's own link to the session when it gives one. Otherwise the agent bus prints a verified one: `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (the helper ships inside the Codex Buddy Host app; `--agent peers` lists handles). With no verified link, name the chat by its title.
 - **Steps:** checklist steps are subtasks or a linked checklist, not a numbered description.
+
+## Decision detail
+
+For a complex choice, use a section or nested page in the existing private Craft plan. Title it with the decision in the user's words. Lead with the exact action, target, revision and scope. State the recommendation and why, material alternatives and tradeoffs, what waits, and how to act. Link evidence and the originating chat. Include a deadline only when real. Record the verified answer, scope and time there.
+
+Keep the personal task short. Link to the decision and originating chat, and link back to the task from the plan. Check that each link opens the intended item on the user's device and distinguish read-only access from a working reply or approval route. If unverified, name the destination and the gap. Never invent a link.
 
 ## Owner-decision cards and human action location
 

@@ -39,6 +39,12 @@ Everything else has its own home: global rules in `AGENTS.md`; task state and ru
 
 The hub's coordination desk indexes source items that more than one host or agent touches. Each entry keeps the item's canonical source link, current owner and last-notified timestamp. Before starting overlapping work, read the source and its desk entry, and update that entry instead of adding another. Finding an item does not transfer ownership; take a conflict to the task's coordinator. An entry is not a lock, so re-read it before updating, and record a notification timestamp only after a confirmed send. Workboard rows and plans carry their own owners under plan execution.
 
+When a supported direct route is unavailable, use the existing private desk for an authorized asynchronous handoff. Address one verified recipient on the existing source and event. Include the exact request, scope, source link, expected checkpoint and sender. Keep sensitive payloads at the source. Never route around a denial.
+
+A post or delivery receipt proves transport only. The named recipient acknowledges in the same item with time and next step, then records progress or a specific dependency. The coordinator follows up once at a missed checkpoint after checking current evidence. Escalate urgent gaps through an authorized route. Acknowledgment grants no access or approval.
+
+Close only with a linked outcome checked against the originating request. Preserve the evidence and outstanding dependencies before filing the receipt. If the item changes during an edit, reconcile the latest version instead of overwriting it. Follow the [task contract](../../productivity/task-management/SKILL.md#one-writer-per-decision) for any transfer of writing responsibility.
+
 ## Protocol
 
 Follow [routing and write verification](references/routing-protocol.md) before any hub access: resolve the hub, validate this host's identity, read narrowly, re-read once before a write and read back once after. When routing is missing or ambiguous, or the provider is unavailable, continue local work and report that the hub was not read.
