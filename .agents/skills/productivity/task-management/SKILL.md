@@ -1,66 +1,38 @@
 ---
 name: task-management
-description: Choose and operate the user's intended task or work-tracking system without coupling note, calendar, or project skills to one provider. Use for decisions, ownership handoffs, status reconciliation, creating, capturing, updating, organizing, completing, or linking tasks and commitments; task-manager selection; Inbox placement; quick-add handoffs; GitHub Issues for bugs or implementation work; or deciding between a task manager, home lists, document checklists, and project trackers.
+description: Choose, capture, place, update, link and close tasks. Use for Inbox or quick-add requests, status, decisions, delegated approvals, handoffs and ownership across task systems, home lists, document checklists and GitHub Issues.
 ---
 
 # Task Management
 
-Select the task system and placement before using a provider-specific tool. Preserve one authoritative record for each responsibility.
-
 ## Selection
 
-Use this priority:
-
-1. The system and destination explicitly named in the current request.
-2. Repository, project, or domain instructions that establish the task owner.
-3. The existing task or backlink being updated.
-4. Current user preferences and live connected systems.
-
-An old note, cross-host entry, remembered preference, or the connector that is easiest to call is a hint, not the current choice. If multiple systems remain plausible and the choice materially changes where the commitment lives, ask. Otherwise use the strongest contextual owner and state the choice.
-
-Apply the user's current routing defaults when no stronger owner is established, and leave an existing record where it already lives.
+Use the explicit destination, established project owner, existing task or backlink, then current defaults in that order. Verify live. Ask only if ambiguity changes the commitment or its home. Use document checklists and plugin-local files only when selected for this work. Capture a confirmed action or concrete dependency with a clear owner and outcome. Keep exploration and reference material separate.
 
 ## Placement and mutation
 
-1. Load the selected provider's owning skill or inspect its live tool schema. Link source material in the selected provider's documented field and format, applying user preferences rather than copying source content. For private sources, include only the brief context needed by the authorized audience.
-2. Before creating, inspect existing projects, lists, sections, labels/tags, and nearby related tasks when available, and place the task in the destination that fits. Never default to a generic Inbox when one fits.
-3. Search for an existing task and update it when one matches.
-4. Preserve recurrence, due dates, deadlines, priority, owners, structure, unrelated labels, and paused work. Update obsolete action-location labels only after verifying the new owner route. Retiming at closeout is covered below. When splitting or reorganizing, keep unfinished requirements in the canonical record or linked successors. Reorganization is not completion. Complete a task when evidence shows its outcome, when the user says it is no longer needed, or when it is a duplicate or was created by mistake; clearing a duplicate or mistaken task you created needs no further approval.
-5. Make the smallest authorized mutation and read it back. Report the chosen system and placement.
-
-The current request or an explicit standing grant can cover task creation and routine maintenance. Continue within that scope; draft commitments outside it.
-
-Use realistic next actions and show blocking dependencies. Keep permanent guidance as reference, not tasks. New tasks are due today unless the user gives another date or says later; keep real dates and deadlines, and leave unfinished work's dates as they are.
+Inspect the provider skill or schema and nearby projects, lists, sections, labels and tasks. Prefer the matching destination over Inbox. Act within current or standing grants and draft other commitments. Report placement. Default new tasks to today unless dated otherwise or deferred. Preserve recurrence, dates, deadlines, priority, structure, unrelated labels, owners and holds. Carry unfinished requirements into linked successors. Close proven outcomes, user cancellations, duplicates and mistaken creations directly.
 
 ## Task contract v1
 
-The named project owner maintains one workboard row or plan per delegated outcome and one personal task per distinct user action when needed. A dashboard reads and links these records. A worker reports to the owner unless explicitly assigned the writing role. Refreshing a view grants no source-task writes, including through a parent or helper. Use a plugin-local task file only when the user explicitly chose it for that work.
+One project owner maintains the row or plan. Workers report to that owner. Dashboards and their helpers read and link source tasks, reporting discrepancies to the owner. For [delegated authority and delivery](../../ops/cross-host-context/SKILL.md#shared-coordination-desk), verify the original scope before acting.
 
 ### One writer per decision
 
-1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. When no chat exists, use the verified responsible assistant and stable originating workboard or task ID. Keep that identity and authority if a chat is linked later. An inaccessible chat is not an absent one. Never invent a chat link. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
-2. Reuse the task ID. Suppress a resolved request and recheck authority for changed scope, a different revision or a spent grant. Task completion, a label or an unverified comment cannot authorize a release. Verify the user's decision through the authorized channel for that exact action.
-3. On a missed checkpoint, verify the latest owner evidence and nudge that owner once within scope. Ordinary silence or a failed read proves nothing. Surface an urgent verified blocker once without waiting for reconciliation.
-4. Only a designated fallback may take over after verifying the owner is stale or unavailable. Record the reason, decision, writer, time and handback condition in the existing workboard. Confirm exclusive ownership before writing. If another writer may still be acting, defer the mutation and reconcile with the lead. Return ownership explicitly.
-5. Before writing, recheck the writer, pending operations and destination. After any delay, also reread affected sources and recompute the proposed change, including for a published view. Withhold affected changes when verification fails. Preserve newer user and owner edits. Skip unchanged fields. Use conditional writes when supported. Read back each change and resolve uncertain outcomes before retrying, especially creates.
-
-Keep a separate checkpoint for each source. Advance it only through reconciled records. On an incomplete read, retain the last safe cursor, flag the gap and retry from there. Missing data cannot prove an empty list or completion. Accept each target and revision only against its own criteria and evidence.
+1. Match project, origin, action, target, actual revision and scope across the owner record, pending creates, open tasks across dates and recent completions. Trace handoffs. Ignore rewording, observers and IDs in URLs. For a genuinely threadless origin use verified assistant plus stable original record ID, retained when linked later. Keep inaccessible chats as known origins.
+2. Reuse the task ID. Reconcile uncertain creates before retry and suppress resolved replays. Recheck authority for changed action, target, revision, scope or spent grants. Require verified release authority separately from completion, tags or comments.
+3. Check latest progress before one nudge per missed checkpoint. Silence or failed reads leave coverage unknown. Surface urgent confirmed blockers once immediately.
+4. Only the designated fallback may take over a verified stale or unavailable owner. Log reason, decision, writer, time and handback condition on the workboard. Confirm exclusivity or defer to the lead. Return ownership explicitly.
+5. Recheck writer, pending operations and destination. After delays reread affected sources too and recompute even for views. Withhold unverifiable changes. Preserve newer edits, conditionally write only changed fields, read back and reconcile before retry.
+6. Advance each source cursor only through reconciled records. Flag gaps and retry from the last safe cursor. Accept each target and revision on its own evidence.
 
 ### Shared task status
 
-Capture a missing next action only when a user-confirmed commitment or actual dependency makes the owner and outcome clear; search first and leave brainstorming out. Keep one canonical record per responsibility.
+Intake tags request pickup. Track acceptance separately from activity and machine need. Retain ownership while waiting until handback. Show verified prerequisite activity independently of the user task. Clear it at checkpoint, idle or stale evidence, leaving result and next step.
 
-- **Next** is ready but not started; **In progress** requires evidence that someone is advancing it. An assignment, open chat or timestamp alone is not proof.
-- **Needs owner** means the user can do a specific action or make a decision now. Put the exact ask, verified evidence and next owner up front. **Waiting** names a pending dependency; **Blocked** names what must change to proceed. Neither automatically requires user action.
-- **Later or On hold** is deliberately deferred. **Done** requires evidence for this exact acceptance criterion. Use **Status unverified** when coverage is missing.
+Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Needs owner requires an actionable user step now. Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
 
-Keep pickup request, accepted ownership, execution state and machine dependency separate. Use local label and filter mappings; an intake label is not permission. Keep acknowledged ownership while responsible for a waiting item; clear active status when work stops and ownership when handed back. Use a machine label only for an actual requirement. Fall back to short text when the provider lacks a matching field; do not clone the task.
-
-When supported, surface verified agent activity separately from the user's task status. An agent can be actively clearing a prerequisite while the user-facing action stays blocked. Clear the activity signal when the owner finishes a checkpoint, becomes idle, or evidence grows stale; leave a short last result and next step instead.
-
-At each material change, record the current owner, verified outcome, evidence time and next checkpoint in the workboard. Distinguish when work happened from when it was checked. Preserve last verified facts when sources disagree and identify the missing check. Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings) and existing local labels. Use plain status text for an unmapped state. Preserve unrelated tags and dates.
-
-Use project or list descriptions for durable context and canonical links, sections for meaningful work groups, and comments for dated decisions. Use native flags and priority for personal work. Link engineering acceptance to the issue or PR and delegated progress to its workboard. Reconcile recent changes and a bounded backlog slice rather than treating age as evidence or copying all status across tools.
+On material changes log owner, outcome, work and verification times and next checkpoint. Keep the last verified facts and name missing checks. Reconcile recent changes and a bounded backlog slice. Put durable context and links in project descriptions, groups in sections, dated decisions in comments. Use native flags and priority.
 
 ## Closing with the real time
 
@@ -75,46 +47,22 @@ If the timing write is uncertain or saved only one field, re-read the task, then
 
 ## Writing the task
 
-Write the task as the user would have entered it, with fields carrying what is known instead of prose explaining it.
+Use a short imperative title. Fill supported fields from evidence and context. Leave unknowns empty. Include only essential details and labeled links in the provider’s documented format. Use undated subtasks or a linked checklist for steps.
 
-- **Title:** the action, short and imperative.
-- **Fields:** project or list, section, labels, due date, duration and priority carry what they can. Set the ones you know or can sensibly infer from the request and its context, and leave a field empty when nothing fits: a made-up priority or duration is worse than none. Leave what the fields already say out of the description.
-- **Description:** only what the user needs at the moment of doing the task: the few crucial details, then links. Leave out the story of the request, what the agent did or checked, and anything the title already says. Often two or three lines; sometimes only links.
-- **Links:** each related record gets one labeled link that opens its native app on iPhone: the plan or document (the app link the document tool returns, such as a Craft `craftdocs://` link), the GitHub Issue or PR (its `github.com` URL opens the GitHub app), the source message or page. Use only link forms a tool returned or the user has verified.
-- **Tasks an agent raises for the user:** add a link to the chat that raised it and to the related plan or Issue, so the task shows what it belongs to. Use the host's own link to the session when it gives one. Otherwise the agent bus prints a verified one: `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (the helper ships inside the Codex Buddy Host app; `--agent peers` lists handles). With no verified link, name the chat by its title.
-- **Steps:** checklist steps are subtasks or a linked checklist, not a numbered description.
+Link the plan or Issue, source and raising chat once each. Verify the iPhone destination using returned native links, such as Craft’s app link or the GitHub URL. Use the host session link or `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (find handles with `--agent peers`). For threadless work name the assistant and link the origin. If unavailable name the destination and gap. Distinguish a read-only view from a verified reply route.
 
 ## Decision detail
 
-For a complex choice, use a section or nested page in the existing private Craft plan. Title it with the decision in the user's words. Lead with the exact action, target, revision and scope. State the recommendation and why, material alternatives and tradeoffs, what waits, and how to act. Link evidence and the originating chat when available. Include a deadline only when real. Record the verified answer, scope and time there.
-
-Keep the personal task short. Link to the decision and verified origin, and link back to the task from the plan. For a threadless origin, name the responsible assistant and link the original record. Check that each link opens the intended item on the user's device and distinguish read-only access from a working reply or approval route. If unverified, name the destination and the gap. Never invent a link.
+Title a section or page in the existing private Craft plan in the user’s words. Lead with action, target, revision and scope. Give recommendation, why, options, tradeoffs, what waits, evidence and how to act. Cross-link the task and plan. Record the verified answer, scope and time.
 
 ## Owner-decision cards and human action location
 
-1. First verify what the owner must personally do and which available route actually supports it. Keep the agent's execution and follow-up in the owning plan or Issue. If agent work can proceed after a phone approval, the owner's task is to approve, not to run the work.
-2. Find or update the canonical task for that ask. In an authorized private plan, daily view, or status message, show a compact card that links to it, not a second actionable checkbox or backlog entry. Give the exact ask (action and target, or the decision and material options), the owner, why it blocks progress, where the owner acts, and verified links to the task, the originating chat, and the related plan or Issue when available. Include a by-time or deadline only if real; a routine "due today" task is not a deadline. Show separate agent follow-up only if useful. In public or unverified-audience updates, use a public-safe summary instead of the private card: omit private task, chat, and plan links; host names and topology; and sensitive blocker details.
+Link one personal task per distinct user action. Show a private card in authorized views. Public or uncertain audiences get a sanitized summary without private links, host details or sensitive blockers.
 
-   **Card layout:** `<exact ask> | Owner: <role> | Where: <verified requirement> | By: <real deadline, if any> | Blocks: <dependency> | <task and source links>`.
+`<ask and options> | Owner: <role> | Where: <verified route> | By: <real deadline only> | Blocks: <dependency> | <task and source links>`
 
-3. Classify the owner's step using the least restrictive verified option. Apply only existing labels that local routing configures for the requirement; otherwise use a short description. Don't expose private labels or host names in public records.
-
-   | Owner requirement | Schematic example | Task labeling |
-   | --- | --- | --- |
-   | Phone is sufficient | Confirm the specific change from a mobile-accessible review screen | No computer or host label |
-   | Any suitable computer | Use a desktop-only control that isn't tied to one machine | Use the local human-computer label; no host label |
-   | Specific host | A local prompt must be acted on at the machine that displays it, with no authorized alternative | Use the local human-computer and specific-host labels as configured |
-   | Agent runs on a host | An agent runs the check on a remote build machine after the owner's separate approval | Record the execution host with the agent's work; don't use it as an owner-task label |
-
-   When a verified route changes, replace only obsolete routing labels, even while the task is open; for example, remove the former computer and host labels when phone is sufficient. If the route is unverified, say what remains unknown rather than guessing a host. If there are two genuinely distinct owner actions, distinguish the exact asks; don't turn one approval into a task per surface or agent follow-up.
-
-4. While the owner’s action is still required, keep the card active and update the blocker or dependency as it changes, even if a workaround unblocks part of the agent’s work. Clear the card and remove obsolete blocker labels only when the owner’s exact ask is resolved or no longer needed; record the outcome. Complete the existing task only when its own action is resolved, following the closeout timing rule above when eligible. Don't mark the agent's implementation finished on the strength of the owner's response alone.
+Apply the least restrictive verified route. Phone needs no machine label. Any suitable computer uses the local computer label. A specific host requires both labels when configured. Otherwise use plain text. Keep the agent’s host on its plan. Replace only obsolete routing labels as requirements change. A workaround leaves outstanding asks active. On resolution record the outcome, clear the card and obsolete blockers and close the eligible task.
 
 ## Ownership boundaries
 
-- For project bugs, features, and substantial coding work, the owning repository's issue tracker is authoritative for the implementation plan, acceptance criteria, decisions, and delivery history.
-- A workboard row or plan page (see the plan-execution skill) tracks progress on agent work and links each repository item to its Issue. It is never the destination for an Issue's implementation detail, acceptance criteria, or delivery history.
-- A personal task-manager item may coexist with a GitHub Issue to track when the user plans to work on it. Keep that item short, link it to the Issue, and do not copy the Issue's technical plan into it.
-- Require evidence for the outcome being claimed. Completing a personal task does not prove implementation or acceptance; closing an Issue needs its own authority and evidence.
-- Use a document-local checklist only once that document system has been selected as the task surface.
-- Cross-host context may explain routing, but it is supplementary and possibly stale; verify the selected task system live before writing.
+GitHub Issues own technical plans, decisions, history and acceptance. The linked workboard tracks agent progress. Personal tasks track only user time or action. Verify each completion and its authority separately.
