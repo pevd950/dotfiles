@@ -19,7 +19,7 @@ One project owner maintains the row or plan. Workers report to that owner. Dashb
 
 ### One writer per decision
 
-1. Match project, origin, action, target, actual revision and scope across the owner record, pending creates, open tasks across dates and recent completions. Trace handoffs. Ignore rewording, observers and IDs in URLs. For a genuinely threadless origin use verified assistant plus stable original record ID, retained when linked later. Keep inaccessible chats as known origins.
+1. Match project, origin, action, target, actual revision and scope across the owner record, pending creates, open tasks across dates and recent completions. Trace handoffs. Ignore rewording and observers. Keep chat, record and target IDs in links, including query parameters. Ignore only tracking metadata when comparing links. Verify revisions at the source. For a genuinely threadless origin use verified assistant plus stable original record ID, retained when linked later. Keep inaccessible chats as known origins.
 2. Reuse the task ID. Reconcile uncertain creates before retry and suppress resolved replays. Recheck authority for changed action, target, revision, scope or spent grants. Require verified release authority separately from completion, tags or comments.
 3. Check latest progress before one nudge per missed checkpoint. Silence or failed reads leave coverage unknown. Surface urgent confirmed blockers once immediately.
 4. Only the designated fallback may take over a verified stale or unavailable owner. Log reason, decision, writer, time and handback condition on the workboard. Confirm exclusivity or defer to the lead. Return ownership explicitly.

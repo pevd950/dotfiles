@@ -26,12 +26,14 @@ Xcode's own skills), which carry the mechanics.
 1. **Use the repo's paved path.** Read its instructions, scripts, and test gates
    first. Bind the project or workspace, scheme, configuration, DerivedData,
    fixtures, runtime, and simulator UDID before building or running.
-   Honor explicit compatibility and test-matrix pins. Otherwise use the
-   selected Xcode's installed, available runtimes and scheme destinations
+   Honor the requested runtime and UDID together with compatibility and
+   test-matrix pins. Report conflicts or unavailable pins before running.
+   Check the selected Xcode's available runtimes and scheme destinations
    (for example, `xcrun simctl list runtimes --json` and
    `xcodebuild -showdestinations` with the selected project and scheme).
-   Choose the newest compatible installed version by numeric version,
-   respecting platform, device family, deployment target and repo policy.
+   Within those constraints choose the newest compatible installed version
+   numerically, respecting platform, device family, deployment target and
+   repo policy.
    Resolve an available matching UDID through the lease process. Pin that
    UDID and runtime for this run across build, test, launch and capture.
    Another simulator booting does not change the lease. Continue on the
@@ -45,7 +47,10 @@ Xcode's own skills), which carry the mechanics.
    restart, erase, or reprofile a shared target to get unstuck.
 3. **Keep tools on the same target.** Check the actual destination again when
    changing tools; XCTest can run on a clone rather than the requested UDID.
-   Record both when they differ. Diagnose the failed phase (lease, boot, build,
+   Record both IDs. Count a clone only when the lease explicitly covers it
+   and the request and test matrix permit it. Otherwise stop on a destination
+   mismatch and report it without claiming pinned test evidence.
+   Diagnose the failed phase (lease, boot, build,
    launch, test discovery, test execution, UI check, or distribution). Try at
    most one bounded repo-supported recovery or fallback, only if safe and
    authorized for the target and failed phase. If ownership, the lease, access,
