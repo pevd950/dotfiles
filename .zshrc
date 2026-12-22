@@ -10,3 +10,11 @@ if [[ -d "$HOME/.grok" ]]; then
 fi
 # <<< grok installer <<<
 
+# Both IDE launchers can outlive the app after it is removed.
+if [[ -f "$HOME/.antigravity-ide/antigravity-ide/bin/antigravity-ide" &&
+      -x "$HOME/.antigravity-ide/antigravity-ide/bin/antigravity-ide" ]]; then
+  case ":$PATH:" in
+    *":$HOME/.antigravity-ide/antigravity-ide/bin:"*) ;;
+    *) export PATH="${PATH:+$PATH:}$HOME/.antigravity-ide/antigravity-ide/bin" ;;
+  esac
+fi
