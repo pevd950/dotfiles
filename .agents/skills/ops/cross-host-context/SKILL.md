@@ -41,6 +41,8 @@ The hub's coordination desk indexes source items that more than one host or agen
 
 When a supported direct route is unavailable, use the existing private desk for an authorized asynchronous handoff. Address one verified recipient on the existing source and event. Include the exact request, scope, source link, expected checkpoint and sender. Keep sensitive payloads at the source. Never route around a denial.
 
+Across producers, use one sender and a shared delivery record per event, recipient and notification purpose. Check pending sends and confirmed receipts across channels before sending. Reconcile an unknown result at the destination before retrying. If still uncertain, leave it pending. A material change can warrant a new notice.
+
 A post or delivery receipt proves transport only. The named recipient acknowledges in the same item with time and next step, then records progress or a specific dependency. The coordinator follows up once at a missed checkpoint after checking current evidence. Escalate urgent gaps through an authorized route. Acknowledgment grants no access or approval.
 
 Close only with a linked outcome checked against the originating request. Preserve the evidence and outstanding dependencies before filing the receipt. If the item changes during an edit, reconcile the latest version instead of overwriting it. Follow the [task contract](../../productivity/task-management/SKILL.md#one-writer-per-decision) for any transfer of writing responsibility.

@@ -34,8 +34,10 @@ Xcode's own skills), which carry the mechanics.
    respecting platform, device family, deployment target and repo policy.
    Resolve an available matching UDID through the lease process. Pin that
    UDID and runtime for this run across build, test, launch and capture.
-   If no target qualifies or the lease changes, stop that run and report
-   the mismatch. Resolve a fresh target for an authorized retry.
+   Another simulator booting does not change the lease. Continue on the
+   verified pinned destination. If no target qualifies or the lease changes,
+   stop that run and report the mismatch. Resolve a fresh target for an
+   authorized retry.
 2. **Get exclusive use before touching a simulator.** Follow the repo's lease or
    queue and record the owner and target. A booted simulator is not a free slot.
    If busy, wait or use the documented fallback. If the repo allows a disposable

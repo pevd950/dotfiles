@@ -38,11 +38,13 @@ The named project owner maintains one workboard row or plan per delegated outcom
 
 ### One writer per decision
 
-1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
+1. Match project, originating chat, requested action, target, revision and approval scope against the owner record, pending requests, open tasks across dates and recent completions. Follow handoff links back to the origin. Without a thread, use the stable assistant identity and original canonical record. Never invent a chat link. Compare actual source revisions, excluding IDs embedded in links. Rewording or a new observer does not create a new decision.
 2. Reuse the task ID. Suppress a resolved request and recheck authority for changed scope, a different revision or a spent grant. Task completion, a label or an unverified comment cannot authorize a release. Verify the user's decision through the authorized channel for that exact action.
 3. On a missed checkpoint, verify the latest owner evidence and nudge that owner once within scope. Ordinary silence or a failed read proves nothing. Surface an urgent verified blocker once without waiting for reconciliation.
 4. Only a designated fallback may take over after verifying the owner is stale or unavailable. Record the reason, decision, writer, time and handback condition in the existing workboard. Confirm exclusive ownership before writing. If another writer may still be acting, defer the mutation and reconcile with the lead. Return ownership explicitly.
-5. Recheck the writer, pending operations and latest record immediately before a write, including after approval delays. Preserve newer user and owner edits. Skip unchanged fields. Use conditional writes when supported. Read back each change and resolve uncertain outcomes before retrying, especially creates.
+5. Before writing, recheck the writer, pending operations and destination. After any delay, also reread affected sources and recompute the proposed change, including for a published view. Withhold affected changes when verification fails. Preserve newer user and owner edits. Skip unchanged fields. Use conditional writes when supported. Read back each change and resolve uncertain outcomes before retrying, especially creates.
+
+Keep a separate checkpoint for each source. Advance it only through reconciled records. On an incomplete read, retain the last safe cursor, flag the gap and retry from there. Missing data cannot prove an empty list or completion. Accept each target and revision only against its own criteria and evidence.
 
 ### Shared task status
 
