@@ -32,7 +32,7 @@ The dispatcher uses [receipts.py](scripts/receipts.py) at `~/.local/state/notify
 
 ## Entry points
 
-Inventory enabled adapters with `--check`. A named probe requires a positive result. Native Buddy probes validate local hints and fields only. A listed ActionBuddy Shortcut with an unreadable database leaves wiring unverified. Example syntax for a named probe:
+Inventory enabled adapters with `--check`. A named probe requires a positive result. Native Buddy probes validate local hints and fields only. For Claude, pass `--harness=claude` to include its user-level Buddy registration. When database access is unavailable, a listed Shortcut permits an independently authorized fallback. Preserve the wiring warning even on success. This confirms execution only. Example syntax for a named probe:
 
 ```bash
 python3 "$HOME/.agents/skills/productivity/notify-user/scripts/send_notification.py" \

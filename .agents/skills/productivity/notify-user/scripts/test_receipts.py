@@ -304,6 +304,20 @@ class Receipts(unittest.TestCase):
         with self.assertRaises(ValidationError):
             receipts.host_refusal(self.note, self.buddy, "codex", 1, "not_opted_in", "unrelated")
 
+    def test_claude_only_registration_is_a_hint_for_claude_only(self):
+        self.buddy_hint.rmdir()
+        config = self.root / ".claude.json"
+        config.write_text(json.dumps({"history": "codex-buddy", "mcpServers": {
+            "codex-buddy": {"command": "fixture", "disabled": True}
+        }}))
+        flags = ("--provider=codexbuddy", "--harness=claude")
+        self.expect(self.start("--check", *flags), 1, "skipped")
+        config.write_text(json.dumps({"mcpServers": {"codex-buddy": {"command": "fixture"}}}))
+        self.expect(self.start("--check", "--provider=codexbuddy"), 1, "skipped")
+        receipts.prepare(self.note, self.buddy, "claude", "chat", "fixture", int(time.time()) + 60)
+        self.expect(self.start("--reserve-buddy", *flags), 0, "reserved")
+        self.assertFalse(self.calls.exists())
+
     def test_buddy_without_hints_preserves_ready_for_authorized_fallback(self):
         self.prepare(self.buddy, "chat")
         self.buddy_hint.rmdir()
@@ -351,6 +365,14 @@ class Receipts(unittest.TestCase):
         detail = json.loads(out)["providers"][0]["detail"]
         self.assertIn("wiring unverified", detail)
         self.assertNotIn("private", detail)
+        Path(self.action.helper).write_text(
+            "import sys\nprint('OK: sqlite wiring check skipped' if '--check' in sys.argv else 'OK: sent')"
+        )
+        self.prepare(self.action)
+        out, _ = self.send().communicate(timeout=10)
+        result = json.loads(out)["providers"][0]
+        self.assertEqual(result["status"], "sent")
+        self.assertIn("wiring unverified", result["detail"])
 
 
 class Provisioning(unittest.TestCase):

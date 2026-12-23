@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import shutil
 from pathlib import Path
@@ -51,6 +52,23 @@ def validate_fields(notification: Notification) -> None:
         raise ValidationError("destination must be HTTPS or a portable codexbuddy URL")
 
 
+def claude_registration() -> bool:
+    """Read only configured server entries as hints, never free-text history."""
+    try:
+        config = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    servers = config.get("mcpServers") if isinstance(config, dict) else None
+    if not isinstance(servers, dict):
+        return False
+    for name in ("codex-buddy", "codex-buddy-mcp"):
+        entry = servers.get(name)
+        if isinstance(entry, dict) and not entry.get("disabled"):
+            if any(isinstance(entry.get(k), str) and entry[k].strip() for k in ("command", "url")):
+                return True
+    return False
+
+
 def detect_host(which: Callable[[str], str | None] = shutil.which, home: Path | None = None) -> bool:
     if any(which(name) for name in MCP_BINARIES):
         return True
@@ -77,10 +95,13 @@ def run(
     notification: Notification,
     spec: ProviderSpec,
     host_probe: Callable[[], bool] | None = None,
+    harness: str | None = None,
     **_kwargs,
 ) -> ProviderResult:
-    probe = host_probe or detect_host
-    if not probe():
+    available = host_probe() if host_probe else (
+        detect_host() or (harness == "claude" and claude_registration())
+    )
+    if not available:
         return ProviderResult("codexbuddy", "skipped", "Codex Buddy Host/MCP unavailable")
 
     try:

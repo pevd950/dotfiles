@@ -12,6 +12,7 @@ from . import ProviderResult
 if TYPE_CHECKING:
     from send_notification import Notification, ProviderSpec
 
+LISTED_ONLY = "Shortcut listed, wiring unverified"
 UNAVAILABLE_MARKERS = (
     "Shortcuts database not found",
     "shortcuts executable not found",
@@ -99,8 +100,10 @@ def run(mode: str, notification: Notification, spec: ProviderSpec, **_kwargs) ->
             return ProviderResult("actionbuddy", "skipped", "ActionBuddy unavailable")
         return ProviderResult("actionbuddy", "indeterminate", "delivery unconfirmed")
     if status == "ok":
-        if mode == "check" and "sqlite wiring check skipped" in completed.stdout:
-            return ProviderResult("actionbuddy", "checked", "Shortcut listed, wiring unverified")
+        if "sqlite wiring check skipped" in completed.stdout:
+            if mode == "check":
+                return ProviderResult("actionbuddy", "checked", LISTED_ONLY)
+            return ProviderResult("actionbuddy", "sent", "Shortcut ran, wiring unverified")
         reported = "checked" if mode == "check" else "sent"
         return ProviderResult("actionbuddy", reported, "helper ok")
     if status == "skipped":

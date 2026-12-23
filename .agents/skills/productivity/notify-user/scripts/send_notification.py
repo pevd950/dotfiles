@@ -247,6 +247,7 @@ def check_providers(
     notification: Notification,
     providers: list[ProviderSpec],
     runners: dict[str, Callable[..., ProviderResult]] | None = None,
+    *, harness: str | None = None,
 ) -> tuple[list[ProviderResult], str]:
     validate_notification(notification)
     dispatch = RUNNERS if runners is None else runners
@@ -262,7 +263,8 @@ def check_providers(
             results.append(ProviderResult(spec.id, "failed", "unknown provider id"))
             continue
         try:
-            results.append(runner("check", notification, spec))
+            options = {"harness": harness} if spec.id == "codexbuddy" and harness else {}
+            results.append(runner("check", notification, spec, **options))
         except Exception:
             status = "failed"
             results.append(ProviderResult(spec.id, status, "provider raised an unexpected error"))
@@ -277,7 +279,7 @@ def dispatch(note: Notification, spec: ProviderSpec, harness: str) -> ProviderRe
     if state == "ready":
         # A failed health check is safe to repeat. Claim after the check so
         # expiry, revocation and competing writers are observed before send.
-        results, _ = check_providers(note, [spec])
+        results, _ = check_providers(note, [spec], harness=harness)
         if results[0].status != "checked":
             return ProviderResult(spec.id, "unavailable", results[0].detail)
         state, value = receipts.claim(note, spec, harness, version=value)
@@ -290,6 +292,8 @@ def dispatch(note: Notification, spec: ProviderSpec, harness: str) -> ProviderRe
     # The claim survives any crash, including between provider success and commit.
     try:
         result = RUNNERS[spec.id]("send", note, spec)
+        if spec.id == "actionbuddy" and result.status == "sent" and results[0].detail == actionbuddy.LISTED_ONLY:
+            result = ProviderResult(spec.id, "sent", "Shortcut ran, wiring unverified")
         outcome = result.status if result.status in ("sent", "indeterminate", "pending") else "held"
         receipts.record(note, spec, harness, outcome, result.detail)
     except Exception:
@@ -426,7 +430,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(providers) != 1:
                 raise ValidationError("Requested provider must be configured and enabled exactly once")
         if args.check:
-            results, status = check_providers(notification, providers)
+            results, status = check_providers(notification, providers, harness=args.harness)
             if args.provider:
                 status = results[0].status
         else:
