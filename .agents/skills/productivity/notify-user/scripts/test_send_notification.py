@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for the notify-user fan-out CLI and adapters."""
+"""Regression tests for the notify-user targeted CLI and adapters."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from adapters import actionbuddy, codexbuddy, poke  # noqa: E402
 
 SKILL_DIR = SCRIPTS.parent
 EXAMPLE_CONFIG = SKILL_DIR / "config" / "providers.example.toml"
-FANOUT = SCRIPTS / "send_notification.py"
+CLI = SCRIPTS / "send_notification.py"
 
 
 def payload(**overrides):
@@ -367,7 +367,7 @@ class AdapterTests(unittest.TestCase):
                 "import json,sys\n"
                 "mode='check' if '--check' in sys.argv else 'send'\n"
                 "title = next(a.split('=',1)[1] for a in sys.argv if a.startswith('--title='))\n"
-                "print(json.dumps({'mode': mode, 'title': title}))\n",
+                "print('OK:', json.dumps({'mode': mode, 'title': title}))\n",
             )
             spec = notify.ProviderSpec(id="actionbuddy", enabled=True, helper=str(helper))
             checked = actionbuddy.run("check", payload(), spec)
@@ -459,8 +459,8 @@ class AdapterTests(unittest.TestCase):
             )
             spec = notify.ProviderSpec(id="actionbuddy", enabled=True, helper=str(helper))
             result = actionbuddy.run("send", payload(), spec)
-        self.assertEqual(result.status, "failed")
-        self.assertEqual(result.detail, "helper failed (exit 1)")
+        self.assertEqual(result.status, "indeterminate")
+        self.assertEqual(result.detail, "delivery unconfirmed")
         self.assertNotIn("token leaked", result.detail)
 
     def test_actionbuddy_missing_helper_is_failed_not_skipped(self):
@@ -523,7 +523,7 @@ class AdapterTests(unittest.TestCase):
         )
         self.assertEqual(result, "ok")
 
-    def test_actionbuddy_shortcut_run_failure_is_failed_even_with_sqlite_warning(self):
+    def test_actionbuddy_shortcut_run_failure_is_indeterminate_even_with_sqlite_warning(self):
         result = actionbuddy.classify(
             returncode=1,
             stdout="",
@@ -533,7 +533,7 @@ class AdapterTests(unittest.TestCase):
                 "(Operation not permitted)"
             ),
         )
-        self.assertEqual(result, "failed")
+        self.assertEqual(result, "indeterminate")
 
     def test_actionbuddy_list_timeout_warning_is_indeterminate_even_with_missing_db(self):
         result = actionbuddy.classify(
@@ -643,8 +643,8 @@ class AdapterTests(unittest.TestCase):
             spec = notify.ProviderSpec(id="poke", enabled=True, helper=str(helper))
             with patch.dict(os.environ, {"POKE_API_KEY": "secret-key"}):
                 result = poke.run("send", payload(), spec)
-        self.assertEqual(result.status, "failed")
-        self.assertEqual(result.detail, "helper failed (exit 1)")
+        self.assertEqual(result.status, "indeterminate")
+        self.assertEqual(result.detail, "delivery unconfirmed")
         self.assertNotIn("token leaked", result.detail)
 
     def test_codexbuddy_soft_skips_when_host_unavailable(self):
@@ -671,6 +671,7 @@ class AdapterTests(unittest.TestCase):
         )
         self.assertEqual(result.status, "skipped")
         self.assertIn("explicit user approval", result.detail.lower())
+        self.assertIn("host opt-in", result.detail.lower())
         self.assertNotIn("bypass", result.detail.lower())
 
     def test_codexbuddy_field_limit_skips_instead_of_failing_check(self):
@@ -693,10 +694,9 @@ class AdapterTests(unittest.TestCase):
             self.assertFalse(codexbuddy.detect_host(which=lambda _name: None, home=home))
 
 
-class FanoutTests(unittest.TestCase):
+class InventoryTests(unittest.TestCase):
     def test_empty_runners_map_does_not_fall_back_to_global_runners(self):
-        results, status = notify.run_fanout(
-            "send",
+        results, status = notify.check_providers(
             payload(),
             [notify.ProviderSpec("poke", True)],
             runners={},
@@ -710,22 +710,21 @@ class FanoutTests(unittest.TestCase):
 
         def recording(mode, notification, spec, **_kwargs):
             calls.append(spec.id)
-            return ProviderResult(spec.id, "sent", "ok")
+            return ProviderResult(spec.id, "checked", "ok")
 
         providers = [
             notify.ProviderSpec("actionbuddy", True),
             notify.ProviderSpec("codexbuddy", True),
             notify.ProviderSpec("poke", False),
         ]
-        results, status = notify.run_fanout(
-            "send",
+        results, status = notify.check_providers(
             payload(),
             providers,
             runners={"actionbuddy": recording, "codexbuddy": recording, "poke": recording},
         )
         self.assertEqual(calls, ["actionbuddy", "codexbuddy"])
         self.assertEqual([item.status for item in results if item.provider == "poke"], ["disabled"])
-        self.assertEqual(status, "sent")
+        self.assertEqual(status, "checked")
 
     def test_no_silent_poke_fallback_when_poke_is_disabled_and_primary_fails(self):
         def fail_actionbuddy(mode, notification, spec, **_kwargs):
@@ -734,8 +733,7 @@ class FanoutTests(unittest.TestCase):
         def boom(mode, notification, spec, **_kwargs):
             raise AssertionError("poke must not run when disabled")
 
-        results, status = notify.run_fanout(
-            "send",
+        results, status = notify.check_providers(
             payload(),
             [notify.ProviderSpec("actionbuddy", True), notify.ProviderSpec("poke", False)],
             runners={"actionbuddy": fail_actionbuddy, "poke": boom},
@@ -743,35 +741,8 @@ class FanoutTests(unittest.TestCase):
         self.assertEqual(status, "failed")
         self.assertEqual(results[-1].status, "disabled")
 
-    def test_fallback_sent_when_primary_fails_and_later_enabled_provider_sends(self):
-        runners = {
-            "actionbuddy": lambda mode, notification, spec, **_: ProviderResult("actionbuddy", "failed", "no shortcuts"),
-            "codexbuddy": lambda mode, notification, spec, **_: ProviderResult("codexbuddy", "sent", "delivered"),
-        }
-        _results, status = notify.run_fanout(
-            "send",
-            payload(),
-            [notify.ProviderSpec("actionbuddy", True), notify.ProviderSpec("codexbuddy", True)],
-            runners=runners,
-        )
-        self.assertEqual(status, "fallback sent")
-
-    def test_indeterminate_when_send_times_out_without_confirmed_delivery(self):
-        _results, status = notify.run_fanout(
-            "send",
-            payload(),
-            [notify.ProviderSpec("actionbuddy", True)],
-            runners={
-                "actionbuddy": lambda mode, notification, spec, **_: ProviderResult(
-                    "actionbuddy", "indeterminate", "timeout"
-                )
-            },
-        )
-        self.assertEqual(status, "indeterminate")
-
     def test_skipped_hosts_do_not_fail_check(self):
-        _results, status = notify.run_fanout(
-            "check",
+        _results, status = notify.check_providers(
             payload(),
             [notify.ProviderSpec("actionbuddy", True), notify.ProviderSpec("codexbuddy", True)],
             runners={
@@ -789,8 +760,7 @@ class FanoutTests(unittest.TestCase):
         def boom(mode, notification, spec, **_kwargs):
             raise OSError("unexpected adapter crash")
 
-        results, status = notify.run_fanout(
-            "check",
+        results, status = notify.check_providers(
             payload(),
             [notify.ProviderSpec("actionbuddy", True), notify.ProviderSpec("codexbuddy", True)],
             runners={
@@ -825,7 +795,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(args.message, "--blocked")
 
     def test_parse_args_accepts_equals_form_for_option_like_message(self):
-        args = notify.parse_args(["--send", "--message=--blocked"])
+        args = notify.parse_args(["--send", "--task=t", "--event-type=ready", "--revision=1", "--harness=cli", "--provider=actionbuddy", "--message=--blocked"])
         self.assertTrue(args.send)
         self.assertEqual(args.message, "--blocked")
 
@@ -836,7 +806,7 @@ class CliTests(unittest.TestCase):
             notify.parse_args(["--send", "--message", "--json"])
 
     def test_parse_args_equals_form_can_use_a_recognized_switch_as_message(self):
-        args = notify.parse_args(["--send", "--message=--check"])
+        args = notify.parse_args(["--send", "--task=t", "--event-type=ready", "--revision=1", "--harness=cli", "--provider=poke", "--message=--check"])
         self.assertTrue(args.send)
         self.assertFalse(args.check)
         self.assertEqual(args.message, "--check")
@@ -878,7 +848,7 @@ class CliTests(unittest.TestCase):
             completed = subprocess.run(
                 [
                     sys.executable,
-                    str(FANOUT),
+                    str(CLI),
                     "--check",
                     "--config",
                     str(config),
@@ -907,7 +877,7 @@ class CliTests(unittest.TestCase):
             completed = subprocess.run(
                 [
                     sys.executable,
-                    str(FANOUT),
+                    str(CLI),
                     "--check",
                     "--config",
                     str(config),
@@ -954,7 +924,7 @@ class CliTests(unittest.TestCase):
             completed = subprocess.run(
                 [
                     sys.executable,
-                    str(FANOUT),
+                    str(CLI),
                     "--check",
                     "--json",
                     "--config",
@@ -1007,7 +977,7 @@ class AdapterPathTests(unittest.TestCase):
             completed = subprocess.run(
                 [
                     sys.executable,
-                    str(FANOUT),
+                    str(CLI),
                     "--check",
                     "--config",
                     str(config),

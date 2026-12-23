@@ -26,7 +26,6 @@ These commands validate the backend during repair:
 
 ```bash
 python3 "$HOME/.agents/skills/productivity/actionbuddy-notify/scripts/send_notification.py" --check --title "<agent name>" --subtitle "Ready" --message "..."
-python3 "$HOME/.agents/skills/productivity/actionbuddy-notify/scripts/send_notification.py" --send  --title "<agent name>" --subtitle "Ready" --message "..."
 ```
 
-Readonly-database, Operation-not-permitted, or Shortcuts sqlite access errors in a sandboxed session are a **soft warning**, not a hard failure: `--check` uses `shortcuts list`, and `--send` still runs `shortcuts run`. Retry with the session's approved local-automation escalation only when `shortcuts run` itself is denied. A `shortcuts run` timeout after send is indeterminate-but-nonfatal. The message transits a local temp file, so keep secrets out of it.
+When the database is unreadable, `shortcuts list` confirms only that the Shortcut exists. Title, subtitle and body wiring remain unverified until the database is readable and the strict check passes. Route any authorized delivery through the notify-user dispatcher. Reconcile an uncertain run there before further action. Keep secrets out of Shortcut input.

@@ -1,11 +1,6 @@
-# Ordered notification providers for `$notify-user`.
-# Copy to $XDG_CONFIG_HOME/notify-user/providers.toml (default ~/.config/notify-user/providers.toml)
-# or set NOTIFY_USER_CONFIG to override. Adding a provider is an adapter plus a row here —
-# do not teach workflow skills to call ActionBuddy, Poke, or Buddy MCP directly.
-#
-# Default enable order: ActionBuddy → CodexBuddy → Poke (all enabled).
-# Fan-out tries every enabled provider. Soft-skip unavailable backends
-# (missing Shortcuts, Buddy Host/MCP, or POKE_API_KEY).
+# Available adapters for notify-user. Inventory can check all enabled entries.
+# Dispatch selects one owner-authorized route. Poke requires an explicit request.
+# Override in $XDG_CONFIG_HOME/notify-user/providers.toml or NOTIFY_USER_CONFIG.
 
 [[providers]]
 id = "actionbuddy"
