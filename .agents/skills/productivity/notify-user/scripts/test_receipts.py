@@ -231,6 +231,23 @@ class Receipts(unittest.TestCase):
         self.expect(self.send(), 0, "sent")
         self.assertEqual(self.calls.read_text().count("--send"), 1)
 
+    def test_unknown_requires_chat_and_native_buddy(self):
+        expires = int(time.time()) + 60
+        for spec, consent in ((self.buddy, "host-opt-in"), (self.action, "authorized-fallback"),
+                              (self.poke, "explicit-poke")):
+            with self.subTest(provider=spec.id), self.assertRaises(ValidationError):
+                receipts.prepare(self.note, spec, "unknown", consent, "fixture", expires)
+        receipts.prepare(self.note, self.buddy, "unknown", "chat", "fixture", expires)
+        flags = ("--reserve-buddy", "--provider=codexbuddy", "--harness=unknown")
+        self.expect(self.start("--reserve-buddy", "--provider=codexbuddy"), 1)
+        self.expect(self.start(*flags), 0, "reserved")
+        self.expect(self.start(*flags), 3, "indeterminate")
+        # Only a fresh reservation exits zero. A prior send grants no new call.
+        for state, code in (("pending", 3), ("sent", 1)):
+            receipts.record(self.note, self.buddy, "unknown", state, "fixture")
+            self.expect(self.start(*flags), code, state)
+        self.assertFalse(self.calls.exists())
+
     def test_unclaimed_buddy_can_change_route(self):
         self.prepare(self.buddy, "chat")
         self.replace()
