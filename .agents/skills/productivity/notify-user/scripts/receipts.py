@@ -10,6 +10,7 @@ import json
 import os
 import sqlite3
 import stat
+import tempfile
 import time
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -37,18 +38,27 @@ def initialize():
     """One-time provisioning on the designated writer. Never called by a producer."""
     db = path()
     db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    os.close(os.open(db, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
-    with transaction() as conn:
-        conn.execute(SCHEMA)
+    _require_private(db.parent, stat.S_ISDIR)
+    # Publish only a committed schema. A concurrent initializer can win the
+    # link race without exposing an empty ledger or losing its own database.
+    with tempfile.TemporaryDirectory(dir=db.parent) as staging:
+        candidate = Path(staging) / db.name
+        candidate.touch(mode=0o600, exist_ok=False)
+        with _transaction(candidate) as conn:
+            conn.execute(SCHEMA)
+        os.link(candidate, db)
+
+
+def _require_private(item, kind):
+    info = item.lstat()
+    if not kind(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise ValidationError("receipt store must be private on the designated writer")
 
 
 @contextmanager
-def transaction(read_only=False):
-    db = path()
-    for item, kind in ((db.parent, stat.S_ISDIR), (db, stat.S_ISREG)):
-        info = item.lstat()
-        if not kind(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
-            raise ValidationError("receipt store must be private on the designated writer")
+def _transaction(db, read_only=False):
+    _require_private(db.parent, stat.S_ISDIR)
+    _require_private(db, stat.S_ISREG)
     mode = "ro" if read_only else "rw"
     with closing(sqlite3.connect(db.as_uri() + "?mode=" + mode, uri=True)) as conn:
         if read_only:
@@ -74,7 +84,7 @@ def event_id(task, kind, revision):
 
 def status(event):
     """Read without invoking any adapter, even for a ready event."""
-    with transaction(read_only=True) as conn:
+    with _transaction(path(), read_only=True) as conn:
         row = conn.execute("SELECT state, version FROM events WHERE event=?", (event,)).fetchone()
         if not row:
             raise ValidationError("unknown event")
@@ -105,7 +115,7 @@ def prepare(note, spec, harness, consent, proof, expires, *, replace_version=Non
     if (consent not in CONSENT[spec.id] or (consent == "host-opt-in" and harness == "cli")
             or not proof.strip() or type(expires) is not int or expires <= time.time()):
         raise ValidationError("missing, mismatched or expired authorization")
-    with transaction() as conn:
+    with _transaction(path()) as conn:
         fields = (key, spec.id, harness, consent, digest(proof), expires, int(time.time()))
         if replace_version is None:
             conn.execute("""INSERT INTO events
@@ -126,7 +136,7 @@ def prepare(note, spec, harness, consent, proof, expires, *, replace_version=Non
 def claim(note, spec, harness, *, probe=False, version=None):
     """Return consent only to the winner, after the reservation is durable."""
     key = binding(note, spec, harness)
-    with transaction(read_only=probe) as conn:
+    with _transaction(path(), read_only=probe) as conn:
         row = conn.execute("SELECT binding, state, consent, expires, version FROM events WHERE event=?",
                            (note.notification_id,)).fetchone()
         if not row or row[0] != key:
@@ -150,7 +160,7 @@ def host_refusal(note, spec, harness, version, code, evidence):
     if code not in ("not_opted_in", "standing_rate_limited") or not evidence.strip():
         raise ValidationError("only definitive Host refusals qualify")
     key = binding(note, spec, harness)
-    with transaction() as conn:
+    with _transaction(path()) as conn:
         changed = conn.execute(
             """UPDATE events SET state=?, evidence=?, updated=?
                WHERE event=? AND version=? AND binding=? AND provider='codexbuddy'
@@ -165,7 +175,7 @@ def record(note, spec, harness, outcome, evidence):
     if outcome not in {"pending", "sent", "held", "indeterminate"} or not evidence.strip():
         raise ValidationError("missing receipt or unsupported outcome")
     key = binding(note, spec, harness)
-    with transaction() as conn:
+    with _transaction(path()) as conn:
         result = conn.execute(
             """UPDATE events SET state=?, evidence=?, updated=?
                WHERE event=? AND binding=? AND

@@ -32,14 +32,14 @@ The dispatcher uses [receipts.py](scripts/receipts.py) at `~/.local/state/notify
 
 ## Entry points
 
-Inventory enabled adapters with `--check`. A named probe requires a positive result. Native Buddy probes only validate local hints and fields. Example syntax for a named probe:
+Inventory enabled adapters with `--check`. A named probe requires a positive result. Native Buddy probes validate local hints and fields only. A listed ActionBuddy Shortcut with an unreadable database leaves wiring unverified. Example syntax for a named probe:
 
 ```bash
 python3 "$HOME/.agents/skills/productivity/notify-user/scripts/send_notification.py" \
   --check --provider=actionbuddy --json --title="Agent · Project" --subtitle=Ready --message="Review the change."
 ```
 
-For prepared events include the exact fields, `--task`, `--event-type`, `--revision`, `--caller-namespace-id` and `--harness`. Use `--reserve-buddy --provider=codexbuddy` and call native `buddy_send_custom_notification` only for a fresh `reserved` result with matching consent. Save the in-flight version with `--status` before invoking Buddy. Pass the same IDs, actual harness and exact fields. The CLI never sends through Buddy.
+For prepared events include the exact fields, `--task`, `--event-type`, `--revision`, `--caller-namespace-id` and `--harness`. Confirm native tool availability before reservation. `--reserve-buddy --provider=codexbuddy` checks local hints before claiming. Missing hints leave the event ready. A positive probe cannot prove live Host availability or consent. Call native `buddy_send_custom_notification` only for a fresh `reserved` result with matching consent. Save the in-flight version with `--status` before invoking Buddy. Pass the same IDs, actual harness and exact fields. The CLI never sends through Buddy.
 
 For a prepared CLI route use `--send --provider=actionbuddy` or `--send --provider=poke`. The dispatcher probes only the selected helper before sending. Exit 0 reports checked, reserved or sent according to mode. Exit 1 means held, invalid or unavailable, 2 means usage error, 3 means pending or possible delivery. Inspect the receipt after any interruption or error. Poke HTTP acceptance alone leaves delivery pending.
 

@@ -28,4 +28,4 @@ These commands validate the backend during repair:
 python3 "$HOME/.agents/skills/productivity/actionbuddy-notify/scripts/send_notification.py" --check --title "<agent name>" --subtitle "Ready" --message "..."
 ```
 
-A database access warning may still allow validation through `shortcuts list`. Route any authorized delivery through the notify-user dispatcher. Reconcile an uncertain run there before further action. Keep secrets out of Shortcut input.
+When the database is unreadable, `shortcuts list` confirms only that the Shortcut exists. Title, subtitle and body wiring remain unverified until the database is readable and the strict check passes. Route any authorized delivery through the notify-user dispatcher. Reconcile an uncertain run there before further action. Keep secrets out of Shortcut input.

@@ -50,7 +50,9 @@ class Receipts(unittest.TestCase):
         home = patch.dict(os.environ, {"HOME": str(self.root)})
         home.start()
         self.addCleanup(home.stop)
-        self.env = dict(HOME=str(self.root), POKE_API_KEY="fake", PYTHONDONTWRITEBYTECODE="1")
+        self.buddy_hint = self.root / ".codex" / "plugins" / "codex-buddy"
+        self.buddy_hint.mkdir(parents=True)
+        self.env = dict(HOME=str(self.root), PATH=str(self.root), POKE_API_KEY="fake", PYTHONDONTWRITEBYTECODE="1")
         event = ("task", "ready", "r1")
         self.note = cli.Notification("Codex", "Codex", "private fixture",
                                      notification_id=receipts.event_id(*event), event=event)
@@ -301,3 +303,81 @@ class Receipts(unittest.TestCase):
         receipts.record(self.note, self.buddy, "codex", "indeterminate", "timeout")
         with self.assertRaises(ValidationError):
             receipts.host_refusal(self.note, self.buddy, "codex", 1, "not_opted_in", "unrelated")
+
+    def test_buddy_without_hints_preserves_ready_for_authorized_fallback(self):
+        self.prepare(self.buddy, "chat")
+        self.buddy_hint.rmdir()
+        self.expect(self.start("--reserve-buddy", "--provider=codexbuddy"), 1, "unavailable")
+        self.assertEqual(receipts.status(self.note.notification_id), ("ready", 1))
+        self.assertFalse(self.calls.exists())
+        self.replace()
+        self.expect(self.send(), 0, "sent")
+
+    def test_buddy_hint_loss_after_reservation_does_not_reopen_claim(self):
+        self.prepare(self.buddy, "chat")
+        self.expect(self.start("--reserve-buddy", "--provider=codexbuddy"), 0, "reserved")
+        self.buddy_hint.rmdir()
+        self.expect(self.start("--reserve-buddy", "--provider=codexbuddy"), 3, "indeterminate")
+        with self.assertRaises(ValidationError):
+            self.replace()
+
+    def test_missing_config_is_not_a_receipt_failure(self):
+        self.config.unlink()
+        for mode in ("--check", "--send"):
+            proc = self.start(mode, "--provider=actionbuddy")
+            _, err = proc.communicate(timeout=10)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("configuration", err)
+            self.assertIn("FileNotFoundError", err)
+            self.assertNotIn("reconcile", err)
+            self.assertNotIn(str(self.root), err)
+        self.assertFalse(self.calls.exists())
+
+    def test_missing_store_is_not_a_config_failure(self):
+        receipts.path().rename(self.root / "offline")
+        proc = self.start("--status")
+        _, err = proc.communicate(timeout=10)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("receipt store", err)
+        self.assertNotIn("configuration", err)
+
+    def test_listed_shortcut_reports_unverified_wiring(self):
+        Path(self.action.helper).write_text(
+            "print('OK: Send Notification is listed; sqlite wiring check skipped (private)')"
+        )
+        proc = self.start("--check", "--provider=actionbuddy")
+        out, _ = proc.communicate(timeout=10)
+        self.assertEqual(proc.returncode, 0)
+        detail = json.loads(out)["providers"][0]["detail"]
+        self.assertIn("wiring unverified", detail)
+        self.assertNotIn("private", detail)
+
+
+class Provisioning(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = patch.dict(os.environ, {"HOME": tmp.name})
+        home.start()
+        self.addCleanup(home.stop)
+        self.db = receipts.path()
+
+    def test_permissive_directory_leaves_no_file_and_retry_works(self):
+        self.db.parent.mkdir(parents=True)
+        self.db.parent.chmod(0o755)
+        with self.assertRaises(ValidationError):
+            receipts.initialize()
+        self.assertFalse(self.db.exists())
+        self.db.parent.chmod(0o700)
+        receipts.initialize()
+        self.assertEqual(self.db.stat().st_mode & 0o777, 0o600)
+
+    def test_schema_failure_leaves_no_ledger_and_never_replaces_a_winner(self):
+        with patch.object(receipts, "SCHEMA", "INVALID SQL"), self.assertRaises(sqlite3.Error):
+            receipts.initialize()
+        self.assertFalse(self.db.exists())
+        receipts.initialize()
+        original = self.db.stat().st_ino
+        with self.assertRaises(FileExistsError):
+            receipts.initialize()
+        self.assertEqual(self.db.stat().st_ino, original)

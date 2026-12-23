@@ -273,7 +273,7 @@ def check_providers(
 def dispatch(note: Notification, spec: ProviderSpec, harness: str) -> ProviderResult:
     validate_notification(note)
     native = spec.id == "codexbuddy"
-    state, value = receipts.claim(note, spec, harness, probe=not native)
+    state, value = receipts.claim(note, spec, harness, probe=True)
     if state == "ready":
         # A failed health check is safe to repeat. Claim after the check so
         # expiry, revocation and competing writers are observed before send.
@@ -415,7 +415,12 @@ def main(argv: list[str] | None = None) -> int:
             state, version = receipts.status(args.notification_id)
             print(json.dumps(dict(notification_id=args.notification_id, state=state, version=version)))
             return 0
-        providers = load_providers(resolve_config_path(args.config))
+        try:
+            providers = load_providers(resolve_config_path(args.config))
+        except OSError as exc:
+            reason = os.strerror(exc.errno) if exc.errno else "read failed"
+            print(f"ERROR: provider configuration ({type(exc).__name__}): {reason}", file=sys.stderr)
+            return 1
         if args.provider is not None:
             providers = [spec for spec in providers if spec.id == args.provider and spec.enabled]
             if len(providers) != 1:
@@ -427,8 +432,8 @@ def main(argv: list[str] | None = None) -> int:
         else:
             result = dispatch(notification, providers[0], args.harness)
             results, status = [result], result.status
-    except (OSError, sqlite3.Error):
-        print("ERROR: cannot access configuration or receipt store, reconcile first", file=sys.stderr)
+    except (OSError, sqlite3.Error) as exc:
+        print(f"ERROR: cannot access receipt store ({type(exc).__name__}), reconcile first", file=sys.stderr)
         return 1
     except ValidationError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
