@@ -20,7 +20,7 @@ The dispatcher uses [receipts.py](scripts/receipts.py) at `~/.local/state/notify
 
 | Evidence before or after dispatch | Owner action |
 | --- | --- |
-| Explicit approval in this chat | Prepare Buddy with `chat`. Omit standing. |
+| Explicit approval in this chat | Prepare Buddy with `chat`. Omit standing. If the native caller has no matching harness, use `unknown` only with this grant. |
 | Verified harness opt-in | Prepare Buddy with `host-opt-in`. Use standing true. The Host enforces limits. |
 | Consent denied or unclear | Hold. No fallback. |
 | Exact Host response of `not_opted_in` or `standing_rate_limited` to a standing attempt | Stop. Only the owner can call `host_refusal(note, spec, harness, version, code, evidence)` with the verified response and version saved before that call. Once resolved, fresh consent and matching version permit reauthorization of the identical Buddy binding only. |

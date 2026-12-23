@@ -22,7 +22,7 @@ CONSENT = {
     "actionbuddy": {"authorized-fallback"},
     "poke": {"explicit-poke"},
 }
-HARNESSES = ("codex", "claude", "cursor", "grok", "copilot", "cli")
+HARNESSES = ("codex", "claude", "cursor", "grok", "copilot", "cli", "unknown")
 SCHEMA = """CREATE TABLE events (
  event TEXT PRIMARY KEY NOT NULL, binding TEXT NOT NULL, provider TEXT NOT NULL,
  harness TEXT NOT NULL, consent TEXT NOT NULL, proof TEXT NOT NULL, expires INTEGER NOT NULL,
@@ -112,6 +112,8 @@ def binding(note, spec, harness):
 def prepare(note, spec, harness, consent, proof, expires, *, replace_version=None):
     """Owner only. Reauthorize only with proof of no dispatch or definitive Host refusal."""
     key = binding(note, spec, harness)
+    if harness == "unknown" and (spec.id != "codexbuddy" or consent != "chat"):
+        raise ValidationError("unknown MCP caller requires exact chat consent and native Buddy")
     if (consent not in CONSENT[spec.id] or (consent == "host-opt-in" and harness == "cli")
             or not proof.strip() or type(expires) is not int or expires <= time.time()):
         raise ValidationError("missing, mismatched or expired authorization")
