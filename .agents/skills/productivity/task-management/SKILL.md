@@ -47,7 +47,7 @@ If the timing write is uncertain or saved only one field, re-read the task, then
 
 ## Writing the task
 
-Use a short imperative title. Fill supported fields from evidence and context. Leave unknowns empty. Include only essential details and labeled links in the provider’s documented format. Use undated subtasks or a linked checklist for steps.
+Use a short imperative title. Use native labels for required machines. Explain the dependency in the description. Omit host prefixes from titles. Keep names that identify the target of the action. Fill supported fields from evidence and context. Leave unknowns empty. Include only essential details and labeled links in the provider’s documented format. Use undated subtasks or a linked checklist for steps.
 
 Link the plan or Issue, source and raising chat once each. Verify the iPhone destination using returned native links, such as Craft’s app link or the GitHub URL. Use the host session link or `codex-buddy-mcp --agent link --to <handle> --platform ios --markdown` (find handles with `--agent peers`). For threadless work name the assistant and link the origin. If unavailable name the destination and gap. Distinguish a read-only view from a verified reply route.
 
