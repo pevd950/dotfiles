@@ -19,7 +19,7 @@ Themes, fonts, covers and decorative separators are for when the user asks for a
 
 ## Workboard task headings
 
-Keep the task native. On an open workboard task, place one readable status label first in the heading, followed by a bold action, and a short ` · consequence or next move` only if it helps someone act. Craft Today renders the heading as written; details, owner and evidence stay in the task body or plan header. Keep existing tags and links in their established places. Use plain status words as well as color so the meaning survives a plain-text render.
+Keep the task native. On an open workboard task, place one readable status label first in the heading, followed by a bold action, and one short milestone or dependency when it helps show progress. Refresh it on material change. Check the heading in Tasks Today when available. Keep details, owner and evidence in the first child or plan header. Keep existing tags and links in their established places. Use plain status words as well as color so the meaning survives a plain-text render.
 
 | Label | When it is true | Light / dark highlight |
 | --- | --- | --- |
