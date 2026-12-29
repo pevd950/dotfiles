@@ -30,7 +30,9 @@ One project owner maintains the row or plan. Workers report to that owner. Dashb
 
 Intake tags request pickup. Track acceptance separately from activity and machine need. Retain ownership while waiting until handback. Show verified prerequisite activity independently of the user task. Clear it at checkpoint, idle or stale evidence, leaving result and next step.
 
-Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Needs owner requires an actionable user step now. Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
+Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
+
+On Craft workboards, use Needs owner only when the user must act and can do so now. The designated writer reuses or creates one open Todoist task per action, marks it human-required, links the evidence and verifies links both ways. If an agent must act first, show that work in Craft and clear human-required without closing unresolved tasks.
 
 On material changes log owner, outcome, work and verification times and next checkpoint. Keep the last verified facts and name missing checks. Reconcile recent changes and a bounded backlog slice. Put durable context and links in project descriptions, groups in sections, dated decisions in comments. Use native flags and priority.
 
