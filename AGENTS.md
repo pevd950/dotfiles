@@ -32,9 +32,9 @@ Guidance here and in workflow skills names a role where it can. These are the cu
 
 Prefer a supported CLI or MCP. If a command may need my input, run it in a visible Rex session on the required host. Verify the session, protect secrets, preserve native approvals and check the result before retrying.
 
-Reuse one named Rex session per project per host by default. Check for it before creating one. Label tabs by purpose. Use a separate session when a harness requires one.
+Reuse one named Rex session per project per host by default. Check for it before creating one. Use a separate session when a harness requires one. Give each new window a descriptive tab title and its terminal block a meaningful label. `rex run --label` names only the block. Verify the visible tab title in the Rex client after creation. For related short commands, reuse one idle shell you own in that session. Avoid a new `rex run --keep-open` tab for each command.
 
-Clean up only Rex tabs and sessions you opened for this project. Keep active work, pending input or approvals, and anything needed for review or audit open. Verify work has finished and save any needed output before closing disposable tabs and empty sessions.
+At the end, verify completion, save needed output and close your finished scratch tabs and empty sessions. Only close or relabel disposable tabs and sessions you opened for this project. Keep active work, pending input or approvals, and anything needed for review or audit open. Check the Rex client after cleanup to confirm the expected tabs remain.
 
 ## Sources and tasks
 
