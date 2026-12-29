@@ -30,6 +30,8 @@ Guidance here and in workflow skills names a role where it can. These are the cu
 - Casual notes and manuals: Apple Notes. Read freely; write only when asked.
 - Password manager: 1Password.
 
+Prefer a supported CLI or MCP. If a command may need my input, run it in a visible Rex session on the required host. Verify the session, protect secrets, preserve native approvals and check the result before retrying.
+
 ## Sources and tasks
 
 Verify current state in its owning system. Keep one source of truth per responsibility and link related records. Distinguish proposals, actions and verified outcomes, including review, merge, deployment and physical acceptance.
