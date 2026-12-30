@@ -32,7 +32,7 @@ Intake tags request pickup. Track acceptance separately from activity and machin
 
 Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
 
-On Craft workboards, use Needs owner only when the user must act and can do so now. The designated writer reuses or creates one open Todoist task per action, marks it human-required, links the evidence and verifies links both ways. If an agent must act first, show that work in Craft and clear human-required without closing unresolved tasks.
+On Craft workboards, use Needs owner only when the user must act and can do so now. The designated writer reuses or creates one open Todoist task per action, links the evidence and verifies links both ways. When the user can act, apply the existing human-required label named by routing. If routing names no existing label, record the gap in the plan without creating or substituting a label. If an agent must act first, show that work in Craft and remove the human-required label only if applied. Keep the linked task open while unresolved.
 
 On material changes log owner, outcome, work and verification times and next checkpoint. Keep the last verified facts and name missing checks. Reconcile recent changes and a bounded backlog slice. Put durable context and links in project descriptions, groups in sections, dated decisions in comments. Use native flags and priority.
 
