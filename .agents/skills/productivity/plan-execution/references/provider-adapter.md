@@ -18,7 +18,11 @@ Match project, original chat, action, target, actual revision and scope across p
 
 Use native Craft status highlighting, a short bold action and, when useful, one milestone or dependency. Refresh it on material change. Next is ready. In progress needs live evidence. Later is deferred, On hold paused, plain Waiting names the dependency. Keep evidence inside. Preserve checkbox, recurrence, dates, placement, owner, tags, links and children. Verify readback and Today when available. Clear inactive signals while retaining waiting ownership. Rewrite scope in place, schedule today’s work today and tick proven steps with date and result. Update substantive dates only for work. File finished plans under Done and retain history and index.
 
-On Craft workboards, use Needs owner only when the user must act and can do so now. The designated writer reuses or creates one open Todoist task per action, links the evidence and verifies links both ways. When the user can act, apply the existing human-required label named by routing. If routing names no existing label, record the gap in the plan without creating or substituting a label. If an agent must act first, show that work in Craft and remove the human-required label only if applied. Keep the linked task open while unresolved.
+On Craft workboards, use Needs owner only when the user must act and can do so now. If an agent must act first, show that dependency in Craft.
+
+For workboards and standalone plans, the designated writer reuses or creates one task per user action in the routed system, links the evidence and verifies links both ways. Keep unresolved tasks open. Do not duplicate Reminders items in Todoist.
+
+For Todoist tasks only, use the existing human-required label named by routing. Apply it when the user can act. If an agent must act first, remove it only if present. If routing names no existing label, record the gap in the plan without creating or substituting a label.
 
 Keep one personal task per user action. Honor explicit destinations and existing projects. Use local task files only on request. Infer supported fields. Default new tasks to today unless dated otherwise or deferred. Today is an attempt, not a deadline. Use short actions, details, verified iPhone links and subtasks for mixed work. Close verified, canceled, duplicate or mistaken tasks. Track agent work separately.
 
