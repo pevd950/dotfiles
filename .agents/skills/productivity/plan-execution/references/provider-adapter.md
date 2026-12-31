@@ -18,9 +18,9 @@ Match project, original chat, action, target, actual revision and scope across p
 
 Use native Craft status highlighting, a short bold action and, when useful, one milestone or dependency. Refresh it on material change. Next is ready. In progress needs live evidence. Later is deferred, On hold paused, plain Waiting names the dependency. Keep evidence inside. Preserve checkbox, recurrence, dates, placement, owner, tags, links and children. Verify readback and Today when available. Clear inactive signals while retaining waiting ownership. Rewrite scope in place, schedule today’s work today and tick proven steps with date and result. Update substantive dates only for work. File finished plans under Done and retain history and index.
 
-On Craft workboards, use Needs owner only when the user must act and can do so now. If an agent must act first, show that dependency in Craft.
+On workboards and standalone plans, use Needs owner on a step only when the user must act and can do so now. If an agent must prepare options or meet another prerequisite first, mark the step Waiting and name the dependency. Defer creating a personal task for that prospective decision until the user can act. Honor explicit task requests and scheduled commitments.
 
-For workboards and standalone plans, the designated writer reuses or creates one task per user action in the routed system, links the evidence and verifies links both ways. Keep unresolved tasks open. Do not duplicate Reminders items in Todoist.
+For workboards and standalone plans, the designated writer reuses or creates one task per user action in the routed system, links the evidence and verifies links both ways. Keep unresolved tasks open. If blocked again, preserve the task ID, dates and unrelated labels. Do not duplicate Reminders items in Todoist.
 
 For Todoist tasks only, use the existing human-required label named by routing. Apply it when the user can act. If an agent must act first, remove it only if present. If routing names no existing label, record the gap in the plan without creating or substituting a label.
 
