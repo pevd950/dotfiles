@@ -59,7 +59,7 @@ If an item is uncertain, keep monitoring within scope and say what is unverified
 
 ## Merge
 
-Verify repository visibility first. Only use a current standing merge grant for work the user requested in a private repository. Pause for a material departure from the plan. When authorized, merge and continue as soon as the current head passes CI, independent review and all other readiness checks.
+Verify repository visibility first. For a private PR, require either the user’s current explicit request to merge this PR or a current standing merge grant covering work the user requested. Pause for a material departure from the plan. When authorized, merge and continue as soon as the current head passes CI, independent review and all other readiness checks.
 
 Merging a public PR is public publication. Require the owner’s final approval for that exact scope. An earlier verified instruction to publish and merge if green covers the same public merge once its conditions pass. Approval to publish alone is insufficient.
 
