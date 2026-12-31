@@ -51,7 +51,11 @@ An open, non-draft PR is ready when all of these hold for the current `headRefOi
 - Every addressed finding has its reply with the commit SHA and validation evidence.
 - The working tree is clean after the push.
 
-Honor repository rules and outstanding acceptance gates. If a reviewer is unavailable, report the missing coverage and continue with available reviewers. One valid clean verdict suffices where policy permits. Never dismiss a blocking review, bypass a gate or treat an unavailable reviewer as a pass automatically. With no eligible verdict, report the remaining review decision to the owner. In a repository with no configured bot reviewer, use the other criteria and any required human reviews.
+Honor repository rules and outstanding acceptance gates. If a reviewer is unavailable, report the missing coverage and continue with available reviewers. One valid clean verdict suffices where policy permits. Never dismiss a blocking review, bypass a gate or treat an unavailable reviewer as a pass automatically. Without a configured bot, assess readiness using the other criteria and any required human reviews.
+
+Every merge, even when directly requested, requires independent review. Reuse a clean verdict on the current head from an eligible reviewer who did not author the change. The configured bot review rule and all required human approvals still apply. If neither applies, require that verdict from an authorized human or independent agent. If no eligible verdict is available, report the gap to the owner.
+
+If optional CodeRabbit review is rate-limited or unavailable and policy permits, one clean verdict from another eligible independent bot on the current head suffices. Skip CodeRabbit in that case without waiting, requesting it again or paying for a fallback. Unresolved actionable findings and all other gates still apply.
 
 When the validation plan or a reviewer asks for visual proof, attach media from the current head per [GitHub media evidence](references/github-media-evidence.md); media captured before a later visual change is stale.
 
@@ -59,7 +63,13 @@ If an item is uncertain, keep monitoring within scope and say what is unverified
 
 ## Merge
 
-Merge only when the request or a standing grant from the user covers this PR; otherwise report it ready. When merge is in scope, merge as soon as the readiness bar is met, without waiting to be asked again.
+Verify repository visibility first. For a private PR, require either the user’s current explicit request to merge this PR or a current standing merge grant covering work the user requested. Pause for a material departure from the plan. When authorized, merge and continue as soon as the current head passes CI, independent review and all other readiness checks.
+
+Merging a public PR is public publication. Require the owner’s final approval for that exact scope. An earlier verified instruction to publish and merge if green covers the same public merge once its conditions pass. Approval to publish alone is insufficient.
+
+Recheck the original request, grant and holds at their authenticated sources just before acting. Check what merging triggers. Require separate authority for material production effects before merging, even if automatic. Merge approval alone does not authorize a release or deployment. No approval overrides a required pipeline gate.
+
+For a handoff, match the user, request, grant version and limits, repository, PR, target branch and base, reviewed head, scope and sole owner. A forwarded quote cannot grant authority. If only the original verifier can read the grant, [hand back sole ownership](../../ops/cross-host-context/SKILL.md#shared-coordination-desk) when permitted and confirm the transfer before another user ask. Never hand off to evade a denial, hold, native confirmation, security check or branch protection. Reject expired and revoked grants. Use one shared attempt per target and reviewed head. Reconcile pending, uncertain or completed attempts before acting. Use the reviewed head as a merge precondition and verify the result before any retry.
 
 Never merge:
 
