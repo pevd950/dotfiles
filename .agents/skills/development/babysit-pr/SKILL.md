@@ -51,7 +51,11 @@ An open, non-draft PR is ready when all of these hold for the current `headRefOi
 - Every addressed finding has its reply with the commit SHA and validation evidence.
 - The working tree is clean after the push.
 
-Honor repository rules and outstanding acceptance gates. If a reviewer is unavailable, report the missing coverage and continue with available reviewers. One valid clean verdict suffices where policy permits. Never dismiss a blocking review, bypass a gate or treat an unavailable reviewer as a pass automatically. With no eligible verdict, report the remaining review decision to the owner. In a repository with no configured bot reviewer, use the other criteria and any required human reviews.
+Honor repository rules and outstanding acceptance gates. If a reviewer is unavailable, report the missing coverage and continue with available reviewers. One valid clean verdict suffices where policy permits. Never dismiss a blocking review, bypass a gate or treat an unavailable reviewer as a pass automatically. Without a configured bot, assess readiness using the other criteria and any required human reviews.
+
+Every merge, even when directly requested, requires independent review. Reuse a clean verdict on the current head from an eligible reviewer who did not author the change. The configured bot review rule and all required human approvals still apply. If neither applies, require that verdict from an authorized human or independent agent. If no eligible verdict is available, report the gap to the owner.
+
+If optional CodeRabbit review is rate-limited or unavailable and policy permits, one clean verdict from another eligible independent bot on the current head suffices. Skip CodeRabbit in that case without waiting, requesting it again or paying for a fallback. Unresolved actionable findings and all other gates still apply.
 
 When the validation plan or a reviewer asks for visual proof, attach media from the current head per [GitHub media evidence](references/github-media-evidence.md); media captured before a later visual change is stale.
 
