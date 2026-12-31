@@ -1,10 +1,12 @@
 # Provider adapter: plans and long-running work
 
-Version 11 · Task contract v1. For providers without shared skills. Keep aligned with global sustained work. Resolve private bindings through connected tools.
+Version 12 · Task contract v1. For providers without shared skills. Keep aligned with global sustained work. Resolve private bindings through connected tools.
 
 ---
 
-Before sustained work, find the project’s one lead, workboard and plans index. Use the existing templates. Reuse the matching active or paused item, preserving holds. Ask if several match. Keep active and paused work at the top. Use one owner row for small work and a task opening as a plan page for longer work. Without templates show status, project, last substantive date, linked lead and participants with roles, next step, aim and child tasks. Preserve participants and change roles only on actual handoff. Link the Issue for technical plans, acceptance and history.
+Before sustained work, find the project’s one lead, workboard and plans index. Use the existing templates. Reuse the matching active or paused item, preserving holds. Ask if several match. Keep active and paused work at the top. Use one owner row for small work and a task opening as a plan page for longer work. Even without templates, keep the status, project, last substantive date, linked lead and participants with roles in the header. Preserve participants and change roles only on actual handoff. Link the Issue for technical plans, acceptance and history.
+
+Start every plan, including standalone plans, with the goal and a short status naming the next action or dependency, owner and any decision ready for the user. Skip a separate Brief. Keep native tasks directly on the plan page under Open tasks and Completed. Group with headings, never a nested checklist. After verification, check and move the same task to Completed, newest first, with result, date and evidence link. Keep long logs in History. Verify placement, IDs, links, dates and completion times.
 
 Scheduled Craft workboard children appear separately in Today or Upcoming. Give each open child its own native highlighted status first, including Waiting, based on that child’s progress. After creation, moves or scheduling changes, verify the same ID and badge in the relevant list. Repair only the badge in place, preserving the action, parent, dates, checkbox and details. Report any unverified view.
 
