@@ -30,7 +30,13 @@ One project owner maintains the row or plan. Workers report to that owner. Dashb
 
 Intake tags request pickup. Track acceptance separately from activity and machine need. Retain ownership while waiting until handback. Show verified prerequisite activity independently of the user task. Clear it at checkpoint, idle or stale evidence, leaving result and next step.
 
-Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Needs owner requires an actionable user step now. Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
+Use [native Craft headings and colors](../craft/references/formatting.md#workboard-task-headings), local labels and filters, plain text for unmapped states. Next means ready, In progress requires active work, Waiting names a dependency, Blocked the required change, Later a deferral, On hold a pause. Done needs matching evidence. Use Status unverified for gaps.
+
+On workboards and standalone plans, use Needs owner on a step only when the user must act and can do so now. If an agent must prepare options or meet another prerequisite first, mark the step Waiting and name the dependency. Defer creating a personal task for that prospective decision until the user can act. Honor explicit task requests and scheduled commitments.
+
+For workboards and standalone plans, the designated writer reuses or creates one task per user action in the routed system, links the evidence and verifies links both ways. Keep unresolved tasks open. If blocked again, preserve the task ID, dates and unrelated labels. Do not duplicate Reminders items in Todoist.
+
+For Todoist tasks only, use the existing human-required label named by routing. Apply it when the user can act. If an agent must act first, remove it only if present. If routing names no existing label, record the gap in the plan without creating or substituting a label.
 
 On material changes log owner, outcome, work and verification times and next checkpoint. Keep the last verified facts and name missing checks. Reconcile recent changes and a bounded backlog slice. Put durable context and links in project descriptions, groups in sections, dated decisions in comments. Use native flags and priority.
 

@@ -19,13 +19,13 @@ Themes, fonts, covers and decorative separators are for when the user asks for a
 
 ## Workboard task headings
 
-Keep the task native. On an open workboard task, place one readable status label first in the heading, followed by a bold action, and one short milestone or dependency when it helps show progress. Refresh it on material change. Check the heading in Tasks Today when available. Keep details, owner and evidence in the first child or plan header. Keep existing tags and links in their established places. Use plain status words as well as color so the meaning survives a plain-text render.
+Keep the task native. On an open workboard task, place one readable status label first in the heading, followed by a bold action, and one short milestone or dependency when it helps show progress. Refresh it on material change. Scheduled children appear separately in Today or Upcoming. Give each open child its own highlighted status based on the child’s progress. Keep details, owner and evidence in the first child or plan header. Keep existing tags and links in their established places. Use plain status words as well as color so the meaning survives a plain-text render.
 
 | Label | When it is true | Light / dark highlight |
 | --- | --- | --- |
 | In progress | An owner is actively working on it | `#3e63dd` / `#5983ff` |
 | Next | Ready but not yet started or not the current step | `#8e4ec6` / `#b07de8` |
-| Needs owner | Only the user can take the next action or make the decision; use the user's preferred display name where known | `#e5484d` / `#ff6369` |
+| Needs owner | The user must act or decide and can do so now. Use the user's preferred display name where known. | `#e5484d` / `#ff6369` |
 | Later | Queued but not the next action | `#8b8d98` / `#6f7180` |
 | On hold | Deliberately held; no action or restart is implied | Same neutral tones as Later; keep the label distinct |
 
@@ -33,11 +33,11 @@ Keep the task native. On an open workboard task, place one readable status label
 <highlight color="#8e4ec6" colorDark="#b07de8">**Next**</highlight> **Review the export** · check the empty state
 ```
 
-For an external dependency or an unknown state, use an accurate existing status or a short plain label such as **Waiting** or **Status unverified**; do not make it look active or user-blocked. A completed or canceled task keeps its verified native state; never label it In progress or reopen it to change the look. Do not add a second, cosmetic checkbox, tag or clone to simulate a missing native feature.
+Use a neutral highlight for **Waiting** or **Status unverified** when a dependency or missing evidence prevents action. A completed or canceled task keeps its verified native state; never label it In progress or reopen it to change the look. Do not add a second, cosmetic checkbox, tag or clone to simulate a missing native feature.
 
 1. Read the existing task block and its current owner/evidence. Capture the task ID, heading, checkbox state, scheduled date, deadline, repeat and completion information, as applicable. Use the existing native task and leave its placement, children, links and ownership intact.
 2. For a formatting-only change, write a single heading using the structured block update with the original ID and only the heading Markdown plus any explicit style properties needed to preserve that block. Leave `taskInfo` and scheduling arguments out. On the MCP plugin use `blocks update --id <blockId> --json '{"markdown":"…"}'`; do not round-trip the read response wholesale. A native task may read back with a leading `- [ ]` or `- [x]`; do not send that marker for a heading-only change. `tasks update --markdown` can change the checkbox state. Use the established explicit state or date operation when that change is itself intended.
-3. Read the same task back and confirm one correct label, the preserved heading links/markup, and unchanged task metadata and children. For tasks scheduled today, also verify the task still appears with the intended label in Craft Tasks → Today when that surface is available. Keep a plain label if the transport cannot preserve the highlight; if it cannot safely preserve the task, leave it unchanged and report the gap. Going forward apply this on creation or substantive updates; do not churn the historical backlog just to restyle it.
+3. Read the same task back and confirm one correct label, the preserved heading links/markup, and unchanged task metadata and children. After creating, moving or scheduling a dated task, verify the same ID and badge in Today or Upcoming. Repair only the missing or stale badge in place. Report any unverified view. Keep a plain label if the transport cannot preserve the highlight; if it cannot safely preserve the task, leave it unchanged and report the gap. Going forward apply this on creation or substantive updates; do not churn the historical backlog just to restyle it.
 
 ## Markdown mechanics (API and plugin)
 

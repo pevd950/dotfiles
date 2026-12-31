@@ -42,7 +42,7 @@ Every row comes from its owning system, read at refresh time. Never carry a row 
 | --- | --- |
 | Today | The calendars private routing names, for today through the next few days; personal and household tasks due today or overdue. |
 | This week | The user's active goals with dates, from personal tasks and active plans. |
-| Needs you | High-priority personal tasks; approvals and decisions only the user can give; items held by the user's own call. |
+| Needs you | Include high-priority personal tasks, approvals and decisions only when the user must act and can do so now. Show agent prerequisites in **In flight** and explicit holds in **Parked**. |
 | In flight | Open pull requests and the current step of each active project; live agent threads, whichever agent runs them. |
 | Plans | Every plan page or plan document carrying the active or paused status marker, sorted by last update; open rows on each project's workboard. |
 | Parked | Items the user explicitly put on hold. Keep each one until the user releases it. |

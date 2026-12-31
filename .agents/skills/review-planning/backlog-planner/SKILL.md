@@ -22,7 +22,7 @@ Turn ideas into issues an agent or human can implement without private chat hist
 - `ai-needs-review`: body materially drafted or rewritten by AI; needs human review.
 - `needs-grooming`: human-reviewed but still missing scope, acceptance criteria, blockers, or validation detail.
 - `agent-ready`: human-reviewed and implementable. Verify the quality bar first; for bugs, attempt reproduction or name the missing repro detail before applying.
-- `human-required`: cannot or should not be completed end-to-end by an agent (secret provisioning, account setup, production credential changes, legal/business decisions, manual external actions). Name the exact human action and create the personal task for it, as the global instructions describe.
+- `human-required`: cannot or should not be completed end-to-end by an agent (secret provisioning, account setup, production credential changes, legal/business decisions, manual external actions). Name the exact human action. The issue label alone does not trigger a personal task. Follow the [shared task rule](../../productivity/task-management/SKILL.md#shared-task-status) for routing and reuse. Create a personal task only when the user can act, explicitly requests the task or has a scheduled commitment.
 - `plan-me` / `!no-plan`: optional planning-automation trigger and opt-out only — never readiness states.
 
 Labels classify and gate readiness; execution state lives on the project board. Closed issues drop readiness labels. Add only labels that repo policy defines as current.
